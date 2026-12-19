@@ -9,231 +9,155 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300..900&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --display:"Jost","Futura","Century Gothic",Helvetica,Arial,sans-serif;
-    --sans:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
-    --mono:"JetBrains Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;
-    --paper:#f4f1e9; --ink:#1a1a18; --ink-2:#55544e; --ink-3:#8a897f;
-    --red:#e03127; --yellow:#f2c230; --blue:#2a5caa; --amber:#b5751a;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--paper);color:var(--ink);font-family:var(--sans);
-       font-size:16.5px;line-height:1.5;letter-spacing:-.011em;
-       -webkit-font-smoothing:antialiased;overflow-x:hidden;font-synthesis-weight:none}
-  a{color:inherit;text-decoration:none}
-  img{display:block;width:100%}
-  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
-  ::selection{background:var(--red);color:var(--paper)}
-  :focus-visible{outline:3px solid var(--red);outline-offset:3px}
-  .shell{max-width:1260px;margin:0 auto;padding:0 24px}
-  @media(min-width:768px){.shell{padding:0 40px}}
-  .mono{font-family:var(--mono);font-size:10.5px;font-weight:700;
-        letter-spacing:.16em;text-transform:uppercase}
-  h1,h2,h3,h4,.mark,.stat .n{font-family:var(--display)}
-  .skip{position:absolute;left:-9999px}
-  .skip:focus{left:24px;top:8px;z-index:99;background:var(--ink);color:var(--paper);padding:10px 16px}
+:root{--display:"Jost","Futura","Century Gothic",Helvetica,Arial,sans-serif;--sans:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;--mono:"JetBrains Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;--paper:#f4f1e9;--ink:#1a1a18;--ink-2:#55544e;--ink-3:#8a897f;--red:#e03127;--yellow:#f2c230;--blue:#2a5caa;--amber:#b5751a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.5;letter-spacing:-.011em;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-synthesis-weight:none}
+a{color:inherit;text-decoration:none}img{display:block;width:100%}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+::selection{background:var(--red);color:var(--paper)}:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.shell{max-width:1260px;margin:0 auto;padding:0 24px}@media(min-width:768px){.shell{padding:0 40px}}
+.mono{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+h1,h2,h3,.mark{font-family:var(--display)}
+.skip{position:absolute;left:-9999px}.skip:focus{left:24px;top:8px;z-index:99;background:var(--ink);color:var(--paper);padding:10px 16px}
 
-  /* ── nav ── */
-  .nav{position:sticky;top:0;z-index:60;background:var(--paper);
-       border-bottom:3px solid var(--ink);padding-top:env(safe-area-inset-top)}
-  .nav-in{display:flex;align-items:center;justify-content:space-between;
-          gap:16px;min-height:56px}
-  .mark{font-size:17px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;
-        display:flex;align-items:center;gap:9px;flex:0 0 auto}
-  .mark i{width:13px;height:13px;background:var(--red);border-radius:50%;display:block}
-  .tabs{display:none;list-style:none}
-  @media(min-width:1080px){.tabs{display:flex;gap:1px;flex-wrap:wrap;justify-content:flex-end}}
-  .tabs a{display:flex;align-items:center;min-height:44px;padding:0 10px;
-          font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.13em;
-          text-transform:uppercase;transition:background .15s,color .15s}
-  .tabs a:hover{background:var(--ink);color:var(--paper)}
-  .tabs a[aria-current="page"]{background:var(--red);color:var(--paper)}
-  .burger{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 4px;
-          font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.16em;
-          text-transform:uppercase}
-  @media(min-width:1080px){.burger{display:none}}
-  .burger i{display:block;width:22px;height:3px;background:var(--ink);position:relative}
-  .burger i::before,.burger i::after{content:"";position:absolute;left:0;width:22px;height:3px;background:var(--ink)}
-  .burger i::before{top:-7px}.burger i::after{top:7px}
-  .drawer{display:none;border-top:3px solid var(--ink)}
-  .drawer.open{display:block}
-  @media(min-width:1080px){.drawer{display:none!important}}
-  .drawer ul{list-style:none}
-  .drawer li{border-bottom:1px solid var(--ink)}
-  .drawer li:last-child{border-bottom:0}
-  .drawer a{display:flex;align-items:center;min-height:54px;padding:0 24px;
-            font-family:var(--display);font-weight:700;font-size:18px;
-            text-transform:uppercase;letter-spacing:-.01em}
-  .drawer a[aria-current="page"]{background:var(--red);color:var(--paper)}
+.nav{position:sticky;top:0;z-index:60;background:var(--paper);border-bottom:3px solid var(--ink);padding-top:env(safe-area-inset-top)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px}
+.mark{font-size:17px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.mark i{width:13px;height:13px;background:var(--red);border-radius:50%;display:block}
+.tabs{display:none;list-style:none}@media(min-width:1080px){.tabs{display:flex;gap:1px;flex-wrap:wrap;justify-content:flex-end}}
+.tabs a{display:flex;align-items:center;min-height:44px;padding:0 10px;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;transition:background .15s,color .15s}
+.tabs a:hover{background:var(--ink);color:var(--paper)}.tabs a[aria-current="page"]{background:var(--red);color:var(--paper)}
+.burger{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 4px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+@media(min-width:1080px){.burger{display:none}}
+.burger i{display:block;width:22px;height:3px;background:var(--ink);position:relative}
+.burger i::before,.burger i::after{content:"";position:absolute;left:0;width:22px;height:3px;background:var(--ink)}
+.burger i::before{top:-7px}.burger i::after{top:7px}
+.drawer{display:none;border-top:3px solid var(--ink)}.drawer.open{display:block}@media(min-width:1080px){.drawer{display:none!important}}
+.drawer ul{list-style:none}.drawer li{border-bottom:1px solid var(--ink)}.drawer li:last-child{border-bottom:0}
+.drawer a{display:flex;align-items:center;min-height:54px;padding:0 24px;font-family:var(--display);font-weight:700;font-size:18px;text-transform:uppercase}
+.drawer a[aria-current="page"]{background:var(--red);color:var(--paper)}
 
-  /* ── page head ── */
-  .phead{padding:60px 0 44px;border-bottom:3px solid var(--ink)}
-  .phead .tag{display:flex;align-items:center;gap:13px;margin-bottom:16px}
-  .phead .tag i{width:26px;height:26px;display:block;flex:0 0 auto;background:var(--red)}
-  .phead-grid{display:grid;grid-template-columns:1fr;gap:18px}
-  @media(min-width:900px){.phead-grid{grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}}
-  h2{font-size:clamp(32px,5vw,58px);font-weight:700;letter-spacing:-.03em;
-     line-height:.92;text-transform:uppercase}
-  .phead aside{color:var(--ink-2);font-size:15.5px;max-width:40ch}
-  section{padding:56px 0}
+.phead{padding:60px 0 44px;border-bottom:3px solid var(--ink)}
+.phead .tag{display:flex;align-items:center;gap:13px;margin-bottom:16px}
+.phead .tag i{width:26px;height:26px;display:block;flex:0 0 auto}
+.phead-grid{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:900px){.phead-grid{grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}}
+h2{font-size:clamp(32px,5vw,58px);font-weight:700;letter-spacing:-.03em;line-height:.92;text-transform:uppercase}
+.phead aside{color:var(--ink-2);font-size:15.5px;max-width:40ch}
+section{padding:56px 0}
 
-  /* ── home hero ── */
-  .hero{padding:56px 0 0;border-bottom:3px solid var(--ink)}
-  .hero-grid{display:grid;grid-template-columns:1fr;gap:36px;align-items:center}
-  @media(min-width:900px){.hero-grid{grid-template-columns:1.15fr .85fr;gap:56px}}
-  h1{font-size:clamp(42px,8vw,88px);line-height:.88;font-weight:700;
-     letter-spacing:-.03em;text-transform:uppercase;margin-bottom:26px}
-  h1 .r{color:var(--red)} h1 .b{color:var(--blue)}
-  .hero p{color:var(--ink-2);max-width:40ch}
-  .hero p+p{margin-top:14px}
-  .hero>.shell>div>.mono{display:block;margin-bottom:20px;color:var(--red)}
-  .hero-art{padding-bottom:36px}
-  @media(min-width:900px){.hero-art{padding-bottom:0}}
+.hero{padding:56px 0 0;border-bottom:3px solid var(--ink)}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:36px;align-items:center}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.15fr .85fr;gap:56px}}
+h1{font-size:clamp(42px,8vw,88px);line-height:.88;font-weight:700;letter-spacing:-.03em;text-transform:uppercase;margin-bottom:26px}
+h1 .r{color:var(--red)}h1 .b{color:var(--blue)}
+.hero p{color:var(--ink-2);max-width:40ch}.hero p+p{margin-top:14px}
+.hero .kicker{display:block;margin-bottom:20px;color:var(--red)}
+.hero-art{padding-bottom:36px}@media(min-width:900px){.hero-art{padding-bottom:0}}
 
-  /* ── band ── */
-  .band{display:grid;grid-template-columns:1fr;border-bottom:3px solid var(--ink)}
-  @media(min-width:760px){.band{grid-template-columns:repeat(3,1fr)}}
-  .band div{padding:32px 24px 36px;border-right:3px solid var(--ink)}
-  .band div:last-child{border-right:0}
-  @media(max-width:759px){.band div{border-right:0;border-bottom:3px solid var(--ink)}
-                          .band div:last-child{border-bottom:0}}
-  @media(min-width:768px){.band div{padding:34px 40px 40px}}
-  .band div:nth-child(1){background:var(--red);color:var(--paper)}
-  .band div:nth-child(2){background:var(--yellow);color:var(--ink)}
-  .band div:nth-child(3){background:var(--blue);color:var(--paper)}
-  .band .mono{opacity:.65;display:block;margin-bottom:12px}
-  .band h3{font-size:clamp(26px,3.4vw,36px);font-weight:700;letter-spacing:-.03em;
-           text-transform:uppercase;line-height:1;margin-bottom:9px}
-  .band p{font-size:15px;opacity:.92;max-width:26ch}
+.band{display:grid;grid-template-columns:1fr;border-bottom:3px solid var(--ink)}
+@media(min-width:760px){.band{grid-template-columns:repeat(3,1fr)}}
+.band div{padding:32px 24px 36px;border-right:3px solid var(--ink)}.band div:last-child{border-right:0}
+@media(max-width:759px){.band div{border-right:0;border-bottom:3px solid var(--ink)}.band div:last-child{border-bottom:0}}
+@media(min-width:768px){.band div{padding:34px 40px 40px}}
+.band div:nth-child(1){background:var(--red);color:var(--paper)}
+.band div:nth-child(2){background:var(--yellow);color:var(--ink)}
+.band div:nth-child(3){background:var(--blue);color:var(--paper)}
+.band .mono{opacity:.65;display:block;margin-bottom:12px}
+.band h3{font-size:clamp(26px,3.4vw,36px);font-weight:700;letter-spacing:-.03em;text-transform:uppercase;line-height:1;margin-bottom:9px}
+.band p{font-size:15px;opacity:.92;max-width:26ch}
 
-  /* ── cards ── */
-  .cards{display:grid;grid-template-columns:1fr;border:3px solid var(--ink);
-         border-right:0;border-bottom:0}
-  @media(min-width:680px){.cards{grid-template-columns:repeat(2,1fr)}}
-  @media(min-width:1000px){.cards{grid-template-columns:repeat(3,1fr)}}
-  .card{border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);
-        display:flex;flex-direction:column;padding-bottom:22px;background:var(--paper);
-        transition:background .16s}
-  .card:hover{background:#efebe1}
-  .frame{overflow:hidden;background:var(--ink);aspect-ratio:315/250;
-         border-bottom:3px solid var(--ink)}
-  .frame img{height:100%;object-fit:cover;image-rendering:pixelated;
-             transition:transform .6s cubic-bezier(.16,1,.3,1)}
-  .card:hover .frame img{transform:scale(1.05)}
-  .bar{height:11px}
-  .bar.red{background:var(--red)} .bar.yellow{background:var(--yellow)} .bar.blue{background:var(--blue)}
-  .card .body{padding:20px 22px 0;display:flex;flex-direction:column;flex:1}
-  .card h3{font-size:21px;font-weight:700;letter-spacing:-.018em;
-           text-transform:uppercase;line-height:1.04;margin-bottom:8px}
-  .card .cat{color:var(--ink-3);margin-bottom:12px}
-  .card p{color:var(--ink-2);font-size:15px;flex:1}
-  .card .go{margin-top:18px;display:inline-flex;align-items:center;gap:8px;min-height:40px;
-            font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.16em;
-            text-transform:uppercase}
-  .card .go span{transition:transform .25s cubic-bezier(.22,.9,.3,1)}
-  .card:hover .go span{transform:translateX(5px)}
+.cards{display:grid;grid-template-columns:1fr;border:3px solid var(--ink);border-right:0;border-bottom:0}
+@media(min-width:680px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);display:flex;flex-direction:column;padding-bottom:22px;background:var(--paper);transition:background .16s}
+.card:hover{background:#efebe1}
+.frame{overflow:hidden;background:var(--ink);aspect-ratio:315/250;border-bottom:3px solid var(--ink)}
+.frame img{height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.frame img.px{image-rendering:pixelated}
+.card:hover .frame img{transform:scale(1.05)}
+.bar{height:11px}.bar.red{background:var(--red)}.bar.yellow{background:var(--yellow)}.bar.blue{background:var(--blue)}
+.card .body{padding:20px 22px 0;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:21px;font-weight:700;letter-spacing:-.018em;text-transform:uppercase;line-height:1.04;margin-bottom:8px}
+.card .cat{color:var(--ink-3);margin-bottom:12px}
+.card p{color:var(--ink-2);font-size:15px;flex:1}
+.card .go{margin-top:18px;display:inline-flex;align-items:center;gap:8px;min-height:40px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.card .go span{transition:transform .25s cubic-bezier(.22,.9,.3,1)}.card:hover .go span{transform:translateX(5px)}
 
-  /* ── status chips ── */
-  .chip{display:inline-block;font-family:var(--mono);font-size:9.5px;font-weight:700;
-        letter-spacing:.14em;text-transform:uppercase;padding:4px 8px;margin-right:6px}
-  .chip.ok{background:var(--blue);color:var(--paper)}
-  .chip.rep{background:none;color:var(--ink-3);box-shadow:inset 0 0 0 2px currentColor}
-  .chip.pend{background:var(--amber);color:var(--paper)}
-  .chip.live{background:var(--red);color:var(--paper)}
-  .chip.dev{background:var(--yellow);color:var(--ink)}
+.chip{display:inline-block;font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:4px 8px;margin-right:6px}
+.chip.ok{background:var(--blue);color:var(--paper)}
+.chip.rep{color:var(--ink-3);box-shadow:inset 0 0 0 2px currentColor}
+.chip.pend{background:var(--amber);color:var(--paper)}
+.chip.live{background:var(--red);color:var(--paper)}
+.chip.dev{background:var(--yellow);color:var(--ink)}
 
-  /* ── filters ── */
-  .filters{display:flex;flex-wrap:wrap;gap:0;border:3px solid var(--ink);margin-bottom:0}
-  .filters button{padding:13px 16px;font-family:var(--mono);font-size:10.5px;font-weight:700;
-                  letter-spacing:.14em;text-transform:uppercase;border-right:3px solid var(--ink);
-                  min-height:46px;transition:background .15s,color .15s}
-  .filters button:last-child{border-right:0}
-  .filters button:hover{background:#e8e4da}
-  .filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.filters{display:flex;flex-wrap:wrap;border:3px solid var(--ink);margin-bottom:28px}
+.filters button{padding:13px 16px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border-right:3px solid var(--ink);min-height:46px;transition:background .15s,color .15s}
+.filters button:last-child{border-right:0}.filters button:hover{background:#e8e4da}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 
-  /* ── tables ── */
-  table{width:100%;border-collapse:collapse}
-  th{text-align:left;font-family:var(--mono);font-size:10.5px;font-weight:700;
-     letter-spacing:.16em;text-transform:uppercase;padding:14px 16px 13px 0;
-     border-bottom:3px solid var(--ink)}
-  td{padding:18px 16px 18px 0;border-bottom:1px solid var(--ink);vertical-align:top;font-size:15px}
-  td.name{font-family:var(--display);font-weight:700;font-size:18px;
-          text-transform:uppercase;letter-spacing:-.012em;width:30%}
-  td.d{color:var(--ink-2)}
-  td.y{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--ink-3);
-       width:9%;text-align:right;padding-right:0;font-variant-numeric:tabular-nums;letter-spacing:.08em}
-  .place{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;
-         text-transform:uppercase;white-space:nowrap}
-  .p1{color:var(--red)} .p2{color:var(--blue)} .p3{color:var(--amber)} .p4{color:var(--ink-3)}
-  @media(max-width:700px){
-    thead{display:none}
-    td,td.name,td.y{display:block;width:100%;padding:0;border:0;text-align:left}
-    tr{display:block;padding:18px 0;border-bottom:1px solid var(--ink)}
-    td.name{margin-bottom:6px} td.y{margin-top:8px}
-  }
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:14px 16px 13px 0;border-bottom:3px solid var(--ink)}
+td{padding:18px 16px 18px 0;border-bottom:1px solid var(--ink);vertical-align:top;font-size:15px}
+td.name{font-family:var(--display);font-weight:700;font-size:18px;text-transform:uppercase;letter-spacing:-.012em;width:30%}
+td.d{color:var(--ink-2)}
+td.y{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--ink-3);width:9%;text-align:right;padding-right:0;font-variant-numeric:tabular-nums;letter-spacing:.08em}
+.place{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.p1{color:var(--red)}.p2{color:var(--blue)}.p3{color:var(--amber)}.p4{color:var(--ink-3)}
+@media(max-width:700px){thead{display:none}td,td.name,td.y{display:block;width:100%;padding:0;border:0;text-align:left}tr{display:block;padding:18px 0;border-bottom:1px solid var(--ink)}td.name{margin-bottom:6px}td.y{margin-top:8px}}
 
-  /* ── detail page ── */
-  .detail{display:grid;grid-template-columns:1fr;gap:40px;padding:56px 0}
-  @media(min-width:900px){.detail{grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}}
-  .detail h3{font-size:19px;font-weight:700;text-transform:uppercase;
-             letter-spacing:-.015em;margin-bottom:10px}
-  .detail .blk{margin-bottom:34px}
-  .detail p{color:var(--ink-2)}
-  .sidebar{border:3px solid var(--ink)}
-  .sidebar div{padding:20px 22px;border-bottom:1px solid var(--ink)}
-  .sidebar div:last-child{border-bottom:0}
-  .sidebar .mono{color:var(--ink-3);display:block;margin-bottom:8px}
-  .taglist{display:flex;flex-wrap:wrap;gap:6px}
-  .taglist span{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;
-                text-transform:uppercase;padding:5px 9px;box-shadow:inset 0 0 0 2px var(--ink)}
-  .back{display:inline-flex;align-items:center;gap:8px;min-height:44px;
-        font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.16em;
-        text-transform:uppercase;color:var(--red)}
-  .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;
-       background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:10.5px;
-       font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-right:8px;margin-top:8px}
-  .btn.red{background:var(--red)}
-  .btn:hover{opacity:.88}
+.detail{display:grid;grid-template-columns:1fr;gap:40px;padding:56px 0}
+@media(min-width:900px){.detail{grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}}
+.detail h3{font-size:19px;font-weight:700;text-transform:uppercase;letter-spacing:-.015em;margin-bottom:10px}
+.detail .blk{margin-bottom:34px}.detail p{color:var(--ink-2)}
+.sidebar{border:3px solid var(--ink)}
+@media(min-width:900px){.sidebar{position:sticky;top:80px}}
+.sidebar div{padding:20px 22px;border-bottom:1px solid var(--ink)}.sidebar div:last-child{border-bottom:0}
+.sidebar .mono{color:var(--ink-3);display:block;margin-bottom:8px}
+.taglist{display:flex;flex-wrap:wrap;gap:6px}
+.taglist span{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;box-shadow:inset 0 0 0 2px var(--ink)}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin:8px 8px 0 0}
+.btn.red{background:var(--red)}.btn:hover{opacity:.88}
 
-  /* ── skills ── */
-  .skills{display:grid;grid-template-columns:1fr;border:3px solid var(--ink);
-          border-right:0;border-bottom:0}
-  @media(min-width:700px){.skills{grid-template-columns:repeat(2,1fr)}}
-  @media(min-width:1040px){.skills{grid-template-columns:repeat(3,1fr)}}
-  .skills div{padding:26px;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink)}
-  .skills h3{font-size:18px;font-weight:700;text-transform:uppercase;
-             letter-spacing:-.012em;margin-bottom:14px}
-  .skills ul{list-style:none}
-  .skills li{color:var(--ink-2);font-size:15px;padding:5px 0 5px 18px;position:relative}
-  .skills li::before{content:"";position:absolute;left:0;top:13px;width:8px;height:8px;background:var(--red)}
+.shots{display:grid;grid-template-columns:1fr;gap:3px;background:var(--ink);border:3px solid var(--ink);margin:24px 0 36px}
+@media(min-width:620px){.shots{grid-template-columns:1fr 1fr}}
+.shots figure{background:var(--paper);display:flex;flex-direction:column}
+.shots img{height:auto}
+.shots figcaption{padding:12px 14px;color:var(--ink-3);font-size:10px;letter-spacing:.1em;line-height:1.55}
+.cover{border:3px solid var(--ink);margin:24px 0 36px}
 
-  /* ── timeline ── */
-  .tl{border-top:3px solid var(--ink)}
-  .tl article{padding:28px 0;border-bottom:1px solid var(--ink);
-              display:grid;grid-template-columns:1fr;gap:10px}
-  @media(min-width:800px){.tl article{grid-template-columns:.3fr 1fr;gap:40px}}
-  .tl h3{font-size:21px;font-weight:700;text-transform:uppercase;letter-spacing:-.016em;margin-bottom:6px}
-  .tl p{color:var(--ink-2);font-size:15px;max-width:62ch}
-  .tl .when{font-family:var(--mono);font-size:10.5px;font-weight:700;
-            letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.skills{display:grid;grid-template-columns:1fr;border:3px solid var(--ink);border-right:0;border-bottom:0}
+@media(min-width:700px){.skills{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1040px){.skills{grid-template-columns:repeat(3,1fr)}}
+.skills div{padding:26px;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+.skills h3{font-size:18px;font-weight:700;text-transform:uppercase;margin-bottom:14px}
+.skills ul{list-style:none}
+.skills li{color:var(--ink-2);font-size:15px;padding:5px 0 5px 18px;position:relative}
+.skills li::before{content:"";position:absolute;left:0;top:13px;width:8px;height:8px;background:var(--red)}
 
-  /* ── footer ── */
-  footer{border-top:3px solid var(--ink);padding:56px 0 calc(56px + env(safe-area-inset-bottom))}
-  .foot{display:grid;grid-template-columns:1fr;gap:36px}
-  @media(min-width:900px){.foot{grid-template-columns:1.15fr .85fr;gap:56px}}
-  .foot ul{list-style:none;border-top:3px solid var(--ink)}
-  .foot li{border-bottom:3px solid var(--ink)}
-  .foot li a{display:flex;align-items:center;justify-content:space-between;min-height:60px;
-             font-family:var(--display);font-weight:700;font-size:19px;text-transform:uppercase;
-             letter-spacing:-.012em;padding:0 2px;transition:background .18s,color .18s,padding .25s}
-  .foot li a:hover{background:var(--ink);color:var(--paper);padding:0 14px}
-  .foot li a:hover .mono{color:var(--paper)}
-  .foot li .mono{color:var(--ink-3)}
-  .note{color:var(--ink-3);font-size:13px;margin-top:28px;max-width:60ch}
+.tl{border-top:3px solid var(--ink)}
+.tl article{padding:28px 0;border-bottom:1px solid var(--ink);display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:800px){.tl article{grid-template-columns:.3fr 1fr;gap:40px}}
+.tl h3{font-size:21px;font-weight:700;text-transform:uppercase;letter-spacing:-.016em;margin-bottom:6px}
+.tl p{color:var(--ink-2);font-size:15px;max-width:62ch}
+.tl .when{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.sub2{color:var(--ink-3);margin-bottom:10px;display:block}
 
-  .fade{animation:f .4s cubic-bezier(.16,1,.3,1)}
-  @keyframes f{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-  @media(prefers-reduced-motion:reduce){.fade{animation:none}*{transition:none!important}}
+footer{border-top:3px solid var(--ink);padding:56px 0 calc(56px + env(safe-area-inset-bottom))}
+.foot{display:grid;grid-template-columns:1fr;gap:36px}
+@media(min-width:900px){.foot{grid-template-columns:1.15fr .85fr;gap:56px}}
+.foot ul{list-style:none;border-top:3px solid var(--ink)}.foot li{border-bottom:3px solid var(--ink)}
+.foot li a{display:flex;align-items:center;justify-content:space-between;min-height:60px;font-family:var(--display);font-weight:700;font-size:19px;text-transform:uppercase;padding:0 2px;transition:background .18s,color .18s,padding .25s}
+.foot li a:hover{background:var(--ink);color:var(--paper);padding:0 14px}
+.foot li a:hover .mono{color:var(--paper)}.foot li .mono{color:var(--ink-3)}
+.note{color:var(--ink-3);font-size:13px;margin-top:28px;max-width:60ch}
+.more{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:16px;margin-bottom:32px}
+.more h2{font-size:clamp(28px,4vw,44px)}.more a{color:var(--red)}
+
+.fade{animation:f .4s cubic-bezier(.16,1,.3,1)}
+@keyframes f{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.fade{animation:none}*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -244,25 +168,24 @@
   <div class="shell nav-in">
     <a class="mark" href="#/"><i></i>Gokul Prasath</a>
     <ul class="tabs" id="tabs"></ul>
-    <button class="burger" id="burger" aria-expanded="false" aria-controls="drawer">
-      Menu <i></i>
-    </button>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="drawer">Menu <i></i></button>
   </div>
   <div class="drawer" id="drawer"><ul id="drawerList"></ul></div>
 </nav>
 
-<main id="app"></main>
+<main id="app" tabindex="-1"></main>
 
 <footer>
   <div class="shell foot">
     <div>
       <h2 style="font-size:clamp(28px,4vw,44px);margin-bottom:18px">Get in<br>Touch</h2>
       <p style="color:var(--ink-2);max-width:38ch">Happy to talk about games, simulation, or anything with physics in it.</p>
-      <p class="note">Entries marked <span class="chip rep">Reported</span> are self-reported and awaiting an evidence link. Entries marked <span class="chip ok">Verified</span> have a public source.</p>
+      <p class="note"><span class="chip rep">Reported</span> entries are self-reported and awaiting an evidence link. <span class="chip ok">Verified</span> entries link to a public source.</p>
     </div>
     <ul>
       <li><a href="https://ralliye-studioes.itch.io/">itch.io <span class="mono">Games</span></a></li>
       <li><a href="https://github.com/Walkingxcontradiction">GitHub <span class="mono">Code</span></a></li>
+      <li><a href="https://github.com/ascensioneclipse">GitHub <span class="mono">Research</span></a></li>
       <li><a href="https://www.linkedin.com/in/gokul-prasath-76333b2ba/">LinkedIn <span class="mono">Profile</span></a></li>
     </ul>
   </div>
@@ -273,71 +196,119 @@
 "use strict";
 
 /* ═══════════════════════════════════════════════════════════
-   DATA. Everything below is editable without touching markup.
-   verified: true  → public source exists (evidence link)
-   verified: false → self-reported, shows a "Reported" chip
-   year: null      → unknown, renders as "—". Never guess one.
+   DATA — edit here, never the markup.
+   verified:true  → public source exists, shows "Verified"
+   verified:false → self-reported, shows "Reported"
+   year:null      → unknown, renders "—". Never guess one.
    ═══════════════════════════════════════════════════════════ */
 
-var EVIDENCE = {
-  mss:   "https://youthfestival.mssgulf.org/winnersmssyf.aspx",
-  bell:  "https://www.gemsourownenglishboys-sharjah.com/-/media/project/gems/oob_gems_our_own_english_high_school_sharjah_boys/_files-and-documents/the-bell-newsletter/the-bell-volume-8-issue-2--final-04-july.pdf",
-  itch:  "https://ralliye-studioes.itch.io/",
-  gh:    "https://github.com/Walkingxcontradiction"
+var EV = {
+  mss:"https://youthfestival.mssgulf.org/winnersmssyf.aspx",
+  bell:"https://www.gemsourownenglishboys-sharjah.com/-/media/project/gems/oob_gems_our_own_english_high_school_sharjah_boys/_files-and-documents/the-bell-newsletter/the-bell-volume-8-issue-2--final-04-july.pdf",
+  itch:"https://ralliye-studioes.itch.io/",
+  gh:"https://github.com/Walkingxcontradiction"
 };
 
 var PROJECTS = [
+  { id:"atlas", name:"ATLAS", cat:"Simulation", status:"Prototype", year:2026,
+    sub:"Decision support · Optimisation · UAE Hackathon 2026",
+    blurb:"Ground-movement and stand allocation for Dubai International during fog, sandstorms and emergencies. Cut simulated taxiway time from 212 aircraft-minutes to zero.",
+    tech:["Python","Optimisation","3D digital twin","Live flight data","Logistics modelling"],
+    shots:[
+      {src:"atlas-live-3d.png",cap:"Live 3D twin — 25 real aircraft, real OMDB weather."},
+      {src:"atlas-sandstorm.png",cap:"Sandstorm scenario at 300 m visibility."},
+      {src:"atlas-night.png",cap:"Night lighting: runway edge, threshold, taxiway, approach path."}
+    ],
+    links:[],
+    detail:{
+      overview:"Advanced Traffic Logistics and Allocation System. Decision support for aircraft movement and stand allocation at Dubai International (DXB / OMDB) during fog, sandstorms and emergencies. The model predicts, an optimiser plans, an independent check verifies, and a person approves.",
+      problem:"Airport ground congestion produces inefficient aircraft movement, delays and wasted taxiway time — and it gets worse exactly when visibility drops.",
+      contribution:"Lead programmer in a three-person team. Built the system itself — optimiser, live flight-data integration and the 3D digital twin — while teammates handled coordination and the presentation.",
+      architecture:"A live 3D digital twin of DXB driven by real aircraft positions and live OMDB weather, alongside a simulation mode with scenario presets: winter fog, sandstorm, concourse power cut, and a deliberately unsolvable day. Predicted taxi paths and ATC phraseology are generated from live positions and the current plan.",
+      results:"In the demonstration scenario, simulated taxiway time fell from 212 aircraft-minutes to zero.",
+      process:"Built for the UAE Hackathon 2026, organised by TDRA and the ICT Fund. Qualified in the Top 13 and reached the Top 40 finalists. A judge offered follow-up support.",
+      challenges:"Translating a complex logistics problem into something a non-specialist judge could watch and understand in minutes.",
+      integrity:"ATLAS never issues clearances. Simulated ATC calls are labelled as predictions from the live plan, not real communications, and every plan requires human approval." } },
+
+  { id:"theia", name:"THEIA", cat:"Research", status:"Released", year:2026,
+    sub:"Self-supervised ML · Planetary science · NASA Space Apps 2026",
+    blurb:"Measures Earth, the Moon and Mars with one ruler, then ranks every place on Earth by how closely it resembles a chosen lunar or Martian base site — and says how sure it is.",
+    tech:["Python","PyTorch","SimCLR / NT-Xent","Streamlit","Geospatial analysis","Statistical validation"],
+    shots:[
+      {src:"theia-globe.png",cap:"Ranked Earth matches for a selected lunar or Martian target."},
+      {src:"theia-fingerprint.png",cap:"Fingerprint space (t-SNE). The three worlds interleave; stars are known Earth analogs."},
+      {src:"theia-match.png",cap:"Per-axis breakdown and occlusion saliency: which terrain the networks actually used."},
+      {src:"theia-validation.png",cap:"Ablation ladder. Removing any single axis lowers the mean site score."}
+    ],
+    links:[
+      {label:"Live app",url:"https://nasa-theia.streamlit.app",primary:true},
+      {label:"Code and data",url:"https://github.com/ascensioneclipse/theia"}
+    ],
+    detail:{
+      overview:"Terrestrial Habitat Evaluation and Interplanetary Analogue. Analog sites for Artemis and Mars mission rehearsal are normally chosen by expert judgement, one site at a time, with no measure of confidence and no way to know how many better candidates exist. THEIA ranks all of them.",
+      problem:"Moon, Mars and Earth maps differ in resolution, projection and units, so their terrain is not directly comparable — and standard projections stretch the poles, which is exactly where the lunar base is planned. \"Similar\" also depends on the mission: a rover test needs matching slope and roughness, a thermal test needs matching temperatures.",
+      contribution:"Two-person team. I built the application and the scientific method: patch sampling, the AnalogNet model, the matching axes and the rediscovery validation. The core concept and the presentation came from my teammate.",
+      architecture:"Every world is cut into 118 km squares at 32×32 pixels, exactly 3.7 km per pixel, sampled on a tangent-plane grid centred on each patch so nothing is stretched near the poles. 132,098 patches in total (Earth 58,948 · Moon 15,173 · Mars 57,977). A 180,000-parameter convolutional network compresses each elevation patch into a 32-number terrain fingerprint, trained with self-supervised contrastive learning — no labels and no list of known analog sites. Matching runs on four axes: the neural fingerprint, rover mobility, thermal environment and bare ground, reweightable by mission preset.",
+      results:"Validated by rediscovery: 26 known Mars analogs and 12 known Moon analogs (Atacama, Haughton crater, Mauna Kea, McMurdo Dry Valleys) were withheld from training and from every design choice. Known Mars analogs scored 86.1 against 69.8 for random land (p = 0.0005), with 65% landing in Earth's top 10% against 19% by chance. Known Moon analogs scored 84.3 against 69.9 (p = 0.005). Calibration error 0.067. Every ablation scored lower than the full model.",
+      process:"Built for NASA Space Apps Challenge 2026 as Team Ascension. Open data only: LRO LOLA and Diviner, MGS MOLA, Mars Climate Database v6, NOAA ETOPO 2022, MODIS.",
+      challenges:"Five networks with different seeds, plus 8-way test-time averaging, turn ensemble spread into an error bar on every score rather than a single unqualified number.",
+      integrity:"The fingerprint still identifies which world a patch came from 85% of the time against 33% by chance; this is measured and reported rather than omitted. Resolution is regional at 3.7 km, so no boulder-scale features; there is no mineralogy layer; Mars temperatures come from a climate model. New candidate sites — Greenland, Baffin Island, the Altyn-Tagh and Kunlun ranges — are hypotheses for field checking, not proven analogs." } },
+
+  { id:"downforce-lab", name:"Downforce Lab", cat:"Simulation", status:"Prototype", year:null,
+    sub:"CFD · Aerodynamics · Solo",
+    blurb:"An interactive aerodynamics solver. Streamlines and velocity field over a wing or full car, with downforce read out live as the geometry changes.",
+    tech:["Computational fluid dynamics","Large-eddy simulation","Numerical modelling","Aerodynamics"],
+    shots:[
+      {src:"downforce-wing.png",cap:"Wing section at 300 km/h. Velocity field from still air to 2× freestream."},
+      {src:"downforce-car.png",cap:"Full open-wheel car. Wake structure behind the roll hoop and rear wheel."}
+    ],
+    links:[],
+    detail:{
+      overview:"An independent computational aerodynamics project exploring how vehicle geometry sets aerodynamic behaviour — built as something you can watch respond rather than a batch job that prints a number.",
+      problem:"Aerodynamic intuition is hard to build from static results. Seeing where flow separates, and what that costs in downforce, needs the simulation and the number side by side.",
+      contribution:"Solo project — solver, visualisation and interface.",
+      architecture:"Computational fluid dynamics with large-eddy simulation resolving airflow over vehicle surfaces. The velocity field is rendered as streamlines on a still-air to 2× freestream colour scale, so separation and wake structure are directly visible.",
+      results:"A wing section reaching a downforce coefficient of 1.11 produces roughly 480 kg of downforce at 300 km/h on one square metre — what 0.5 × ρ × v² × C_L × A gives for air at 1.225 kg/m³.",
+      process:"", challenges:"",
+      integrity:"Downforce figures are 2D estimates per square metre, labelled as such in the interface. They are not a substitute for a 3D solve on real bodywork." } },
+
   { id:"into-the-deep-end", name:"Into The Deep End", cat:"Games", status:"Released", year:2026,
-    cover:"https://img.itch.zone/aW1nLzI4NTg4ODA5LnBuZw==/315x250%23c/ZZHgFO.png",
+    cover:"https://img.itch.zone/aW1nLzI4NTg4ODA5LnBuZw==/315x250%23c/ZZHgFO.png", pixel:true,
     sub:"Adventure · Mini Jam 215 · ~60h",
     blurb:"There is no light down here. You see by making sound, and so does everything else.",
     tech:["HTML5","Game design","Pixel art","Audio"],
     links:[{label:"Play",url:"https://ralliye-studioes.itch.io/into-the-deep-end",primary:true}],
     detail:{
-      overview:"An underwater exploration game built solo in roughly 60 hours for Mini Jam 215: Phantoms. Programming, design, artwork and audio are all mine.",
+      overview:"An underwater exploration game built solo in roughly 60 hours for Mini Jam 215: Phantoms. Echolocation is the core mechanic and the core threat: the signal that reveals the room also tells the room where you are.",
       problem:"", contribution:"Sole developer across code, design, art and audio.",
-      architecture:"", process:"Built inside a fixed jam window, released as an HTML5 build.",
-      challenges:"" } },
+      architecture:"", results:"", process:"Built inside a fixed jam window, released as an HTML5 build.",
+      challenges:"", integrity:"" } },
 
   { id:"mutual", name:"Mutual", cat:"Games", status:"Released", year:2026,
-    cover:"https://img.itch.zone/aW1nLzI4NDQ2Mjg0LnBuZw==/315x250%23c/vAEYFy.png",
+    cover:"https://img.itch.zone/aW1nLzI4NDQ2Mjg0LnBuZw==/315x250%23c/vAEYFy.png", pixel:true,
     sub:"Adventure",
     blurb:"Reality only exists when two people look.",
     tech:["HTML5","Game design"],
     links:[{label:"Play",url:"https://ralliye-studioes.itch.io/mutual",primary:true}],
-    detail:{overview:"",problem:"",contribution:"",architecture:"",process:"",challenges:""} },
+    detail:{} },
 
   { id:"last-shift", name:"Last Shift", cat:"Games", status:"Released", year:2026,
-    cover:"https://img.itch.zone/aW1nLzI4NzkwMDYwLnBuZw==/315x250%23c/OzYFoq.png",
+    cover:"https://img.itch.zone/aW1nLzI4NzkwMDYwLnBuZw==/315x250%23c/OzYFoq.png", pixel:true,
     sub:"Role-playing",
     blurb:"",
     tech:["HTML5","Game design"],
     links:[{label:"Play",url:"https://ralliye-studioes.itch.io/last-shift",primary:true}],
-    detail:{overview:"",problem:"",contribution:"",architecture:"",process:"",challenges:""} },
+    detail:{} },
 
   { id:"adab", name:"ADAB Eifel 24 Hours", cat:"Simulation", status:"In development", year:null,
     sub:"Vehicle dynamics · Unity · C#",
     blurb:"An endurance racing simulation running on vehicle physics written from scratch rather than Unity's built-in wheel system.",
-    tech:["Unity","C#","PhysX","Vehicle dynamics","Computational physics"],
+    tech:["Unity","C#","PhysX","Vehicle dynamics"],
     links:[],
     detail:{
-      overview:"An independent endurance racing simulation built around custom vehicle physics and a fictional motorsport championship.",
-      problem:"",
-      contribution:"Developed a custom vehicle dynamics architecture on Unity PhysX and Rigidbody simulation rather than relying on Unity's built-in vehicle systems.",
-      architecture:"Tyre behaviour, suspension, steering, drivetrain, braking and aerodynamic systems, tuned for believable vehicle response.",
-      process:"", challenges:"" } },
-
-  { id:"theia", name:"THEIA", cat:"Research", status:"Ongoing research", year:2026,
-    sub:"Machine learning · Geospatial · Planetary science",
-    blurb:"Finding places on Earth whose terrain resembles lunar and Martian surfaces, across roughly 132,000 terrain patches.",
-    tech:["Machine learning","Geospatial analysis","Terrain modelling","Statistical validation"],
-    links:[],
-    detail:{
-      overview:"Terrestrial Habitat Evaluation and Interplanetary Analogue. Identifies terrestrial environments resembling the terrain characteristics of extraterrestrial bodies.",
-      problem:"",
-      contribution:"",
-      architecture:"A dataset of approximately 132,000 terrain patches processed to explore cross-planetary terrain relationships and identify candidate analogue locations.",
-      process:"Entered at NASA Space Apps Challenge 2026.", challenges:"" } },
+      overview:"An independent endurance racing simulation built around custom vehicle physics and a fictional motorsport championship with team development and sponsor negotiation.",
+      contribution:"Custom vehicle dynamics architecture on Unity PhysX and Rigidbody simulation, instead of Unity's built-in vehicle systems.",
+      architecture:"Tyre behaviour, suspension, steering, drivetrain, braking and aerodynamic systems, tuned for believable vehicle response." } },
 
   { id:"geoff", name:"GEOFF", cat:"Software", status:"In development", year:null,
     sub:"Environmental intelligence · Python",
@@ -346,523 +317,346 @@ var PROJECTS = [
     links:[],
     detail:{
       overview:"Genuinely Elegantly Oriented Forecasting Fellow. A winter emergency intelligence project developed around the Himalayan region of Manali.",
-      problem:"Complex environmental data is published in a form residents cannot act on.",
-      contribution:"",
-      architecture:"Brings together environmental information, snowfall forecasting and scenario-based analysis behind an interactive decision-support interface.",
-      process:"Entered at Hackstead Winterfest.", challenges:"" } },
-
-  { id:"atlas", name:"ATLAS", cat:"Simulation", status:"Prototype", year:2026,
-    sub:"Optimisation · Airport logistics · Python",
-    blurb:"Coordinates aircraft ground movement to cut wasted taxiway time. Demonstration scenario removed 212 aircraft-minutes.",
-    tech:["Python","Optimisation","Transportation systems","Logistics modelling"],
-    links:[],
-    detail:{
-      overview:"Advanced Traffic Logistics and Allocation System. Optimises airport ground movement and aircraft taxiway logistics.",
-      problem:"Uncoordinated aircraft ground movement wastes taxiway capacity.",
-      contribution:"",
-      architecture:"Coordinates aircraft movements and ground operations to reduce unnecessary taxiway usage.",
-      process:"Built for the UAE Hackathon (TDRA), November 2026. Progressed through qualifying into the final stage.",
-      challenges:"Translating a complex logistics problem into an understandable, demonstrable optimisation system." } },
-
-  { id:"downforce-lab", name:"Downforce Lab", cat:"Research", status:"Ongoing research", year:null,
-    sub:"CFD · Large-eddy simulation",
-    blurb:"Computational aerodynamics on vehicle geometry: how surface shape sets the airflow structures that generate downforce.",
-    tech:["Computational fluid dynamics","Large-eddy simulation","Numerical modelling"],
-    links:[],
-    detail:{
-      overview:"An independent computational aerodynamics project exploring the relationship between vehicle geometry and aerodynamic behaviour.",
-      problem:"", contribution:"",
-      architecture:"Uses computational fluid dynamics and large-eddy simulation to investigate airflow around vehicle surfaces and the structures that influence performance.",
-      process:"", challenges:"" } },
-
-  { id:"openclue", name:"OPENCLUE", cat:"Software", status:"In development", year:null,
-    sub:"Desktop application · Python",
-    blurb:"A standalone desktop client for conversational AI rather than another browser tab.",
-    tech:["Python","Desktop application development","Interface engineering"],
-    links:[],
-    detail:{
-      overview:"An independent desktop software project bringing an AI-assisted conversational interface into a native desktop environment.",
-      problem:"", contribution:"", architecture:"", process:"", challenges:"" } },
-
-  { id:"storm-mahanadi", name:"Storm Mahanadi", cat:"Research", status:"Ongoing research", year:null,
-    sub:"Environmental modelling · Python",
-    blurb:"Computational modelling of storm conditions and surge prediction.",
-    tech:["Python","Predictive modelling","Environmental data"],
-    links:[],
-    detail:{
-      overview:"Uses computational modelling to investigate storm-related environmental conditions and surge prediction.",
-      problem:"", contribution:"", architecture:"", process:"", challenges:"" } },
+      problem:"Environmental data is published in a form residents cannot act on.",
+      architecture:"Environmental information, snowfall forecasting and scenario-based analysis behind an interactive decision-support interface.",
+      process:"Entered at Hackstead Winterfest." } },
 
   { id:"ionflow", name:"IonFlow", cat:"Research", status:"Published", year:null,
-    sub:"Electrochemical engineering · Water treatment",
+    sub:"Electrochemistry · Water treatment",
     blurb:"Electrodialysis for reducing dissolved solids in water, using ion-selective membranes under applied potential.",
     tech:["Electrodialysis","Electrochemistry","Membrane technology","Experimental research"],
     links:[],
     detail:{
       overview:"Investigates electrodialysis as an approach to reducing dissolved solids in water.",
-      problem:"", contribution:"",
-      architecture:"Ion-selective membranes under an applied electrical potential influence the movement of dissolved ions through a water-treatment system.",
-      process:"Experimental component measures change in total dissolved solids over time.",
-      challenges:"" } },
+      architecture:"Ion-selective membranes under an applied electrical potential drive dissolved ions through a water-treatment system.",
+      process:"Experimental component measures change in total dissolved solids over time." } },
 
   { id:"bob", name:"BOB", cat:"Research", status:"Ongoing research", year:null,
     sub:"Number theory · C++ / Python",
     blurb:"Erdős problems approached computationally — testing conjectures by search and structure.",
     tech:["C++","Python","Algorithms","Number theory"],
     links:[],
-    detail:{
-      overview:"An independent computational mathematics project exploring Erdős problems through algorithmic approaches.",
-      problem:"", contribution:"",
-      architecture:"Uses programming and computational methods to explore mathematical structures, test conjectures and examine problems in number theory.",
-      process:"", challenges:"" } },
+    detail:{ overview:"An independent computational mathematics project exploring Erdős problems through algorithmic approaches." } },
+
+  { id:"storm-mahanadi", name:"Storm Mahanadi", cat:"Research", status:"Ongoing research", year:null,
+    sub:"Environmental modelling · Python",
+    blurb:"Computational modelling of storm conditions and surge prediction.",
+    tech:["Python","Predictive modelling","Environmental data"],
+    links:[],
+    detail:{ overview:"Uses computational modelling to investigate storm-related environmental conditions and surge prediction." } },
+
+  { id:"openclue", name:"OPENCLUE", cat:"Software", status:"In development", year:null,
+    sub:"Desktop application · Python",
+    blurb:"A standalone desktop client for conversational AI rather than another browser tab.",
+    tech:["Python","Desktop applications","Interface engineering"],
+    links:[],
+    detail:{ overview:"An independent desktop software project bringing an AI-assisted conversational interface into a native desktop environment." } },
 
   { id:"greenpulse", name:"GreenPulse", cat:"Software", status:"Prototype", year:null,
     sub:"Sustainability platform",
     blurb:"A sustainability tracker using activity logging, streaks and leaderboards to keep participation visible.",
     tech:["Software development","UI design","Gamification"],
     links:[],
-    detail:{
-      overview:"A sustainability-oriented platform designed to encourage participation in environmentally responsible activities.",
-      problem:"", contribution:"",
-      architecture:"Activity logging, points, streaks and leaderboards make sustainable actions visible and encourage continued participation.",
-      process:"", challenges:"" } }
+    detail:{ overview:"A sustainability-oriented platform designed to encourage participation in environmentally responsible activities." } }
 ];
 
 var QUIZZING = [
-  { comp:"Look Who's Answering", year:2025, place:2, note:"Runner-up", verified:false, evidence:"" },
-  { comp:"MSS Youth Festival — Grand Quiz", year:2026, place:2, note:"Second place, inter-school", verified:true, evidence:EVIDENCE.mss },
-  { comp:"Look Who's Answering", year:2024, place:1, note:"Winner", verified:false, evidence:"" },
-  { comp:"Emirates National School Quiz", year:2024, place:2, note:"Runner-up", verified:false, evidence:"" },
-  { comp:"Look Who's Answering", year:2023, place:2, note:"Runner-up", verified:false, evidence:"" },
-  { comp:"Children's Innovation Festival Quiz", year:2023, place:1, note:"First place", verified:false, evidence:EVIDENCE.bell },
-  { comp:"Media One Mabrook Plus IQA Asia Quiz", year:null, place:1, note:"Winner", verified:false, evidence:"" },
-  { comp:"CIF Junior Quiz", year:null, place:1, note:"First place", verified:false, evidence:"" },
-  { comp:"ENS MindQuest", year:null, place:2, note:"Second place", verified:false, evidence:"" },
-  { comp:"VVM-SPC Level 3 Pearl Wisdom, Dubai", year:null, place:3, note:"Third place", verified:false, evidence:"" }
+  {comp:"MSS Youth Festival — Grand Quiz",year:2026,place:2,note:"Second place, inter-school",verified:true,evidence:EV.mss},
+  {comp:"Look Who's Answering",year:2025,place:2,note:"Runner-up",verified:false,evidence:""},
+  {comp:"Look Who's Answering",year:2024,place:1,note:"Winner",verified:false,evidence:""},
+  {comp:"Emirates National School Quiz",year:2024,place:2,note:"Runner-up",verified:false,evidence:""},
+  {comp:"Look Who's Answering",year:2023,place:2,note:"Runner-up",verified:false,evidence:""},
+  {comp:"Children's Innovation Festival Quiz",year:2023,place:1,note:"First place",verified:false,evidence:EV.bell},
+  {comp:"Media One Mabrook Plus IQA Asia Quiz",year:null,place:1,note:"Winner",verified:false,evidence:""},
+  {comp:"CIF Junior Quiz",year:null,place:1,note:"First place",verified:false,evidence:""},
+  {comp:"ENS MindQuest",year:null,place:2,note:"Second place",verified:false,evidence:""},
+  {comp:"VVM-SPC Level 3 Pearl Wisdom, Dubai",year:null,place:3,note:"Third place",verified:false,evidence:""}
 ];
 
 var ACADEMIC = [
-  { comp:"Sheikh Sultan Award", year:2025, cat:"Award", result:"National Winner", verified:false, evidence:"" },
-  { comp:"UAE Space Olympiad", year:2024, cat:"Olympiad", result:"Top 10 nationally", verified:false, evidence:"" },
-  { comp:"Ei ASSET Talent Search", year:2023, cat:"Talent search", result:"Bronze Scholar", verified:false, evidence:"" },
-  { comp:"Sastra Prathiba Contest", year:null, cat:"Selection", result:"Selected among 16 students in the UAE", verified:false, evidence:"" },
-  { comp:"GEMS Cambridge Mathematics Challenge", year:2022, cat:"Mathematics", result:"First place", verified:false, evidence:"" },
-  { comp:"GREEN Olympiad", year:null, cat:"Olympiad", result:"Merit Band", verified:false, evidence:"" }
+  {comp:"Sheikh Sultan Award",year:2025,cat:"Award",result:"National Winner",verified:false,evidence:""},
+  {comp:"UAE Space Olympiad",year:2024,cat:"Olympiad",result:"Top 10 nationally",verified:false,evidence:""},
+  {comp:"Ei ASSET Talent Search",year:2023,cat:"Talent search",result:"Bronze Scholar",verified:false,evidence:""},
+  {comp:"GEMS Cambridge Mathematics Challenge",year:2022,cat:"Mathematics",result:"First place",verified:false,evidence:""},
+  {comp:"Sastra Prathiba Contest",year:null,cat:"Selection",result:"Selected among 16 students in the UAE",verified:false,evidence:""},
+  {comp:"GREEN Olympiad",year:null,cat:"Olympiad",result:"Merit Band",verified:false,evidence:""}
 ];
 
 var HACKATHONS = [
-  { name:"UAE Hackathon (TDRA)", when:"November 2026", project:"ATLAS",
-    result:"Top 13 qualification; Top 40 final stage", verified:false, evidence:"",
-    desc:"Airport ground-movement optimisation. Demonstration scenario removed 212 aircraft-minutes of taxiway use." },
-  { name:"NASA Space Apps Challenge", when:"2026", project:"THEIA",
-    result:"Participation", verified:false, evidence:"",
-    desc:"Cross-planetary terrain analogue identification using machine learning over roughly 132,000 terrain patches." },
-  { name:"GMTK Game Jam", when:"2026", project:"Countdown",
-    result:"≈ top 2% in Enjoyment, by reported ratings", verified:false, evidence:"",
-    desc:"Game jam entry. Placement is based on the reported ratings breakdown." },
-  { name:"Mini Jam 215: Phantoms", when:"2026", project:"Into The Deep End",
-    result:"Entry released", verified:true, evidence:"https://ralliye-studioes.itch.io/into-the-deep-end",
-    desc:"Underwater exploration game built solo in roughly 60 hours." },
-  { name:"Trijam", when:null, project:null,
-    result:"1st in Audio · 5th in Theme · 20th overall", verified:false, evidence:"",
-    desc:"Short-form game jam." },
-  { name:"Hackstead Winterfest", when:null, project:"GEOFF",
-    result:"Participation", verified:false, evidence:"",
-    desc:"Winter emergency forecasting and scenario analysis for the Manali region." }
+  {name:"UAE Hackathon",when:"November 2026",project:"ATLAS",link:"atlas",
+   result:"Top 13 qualification · Top 40 finalist",verified:false,evidence:"",
+   desc:"Airport ground-movement and stand allocation for Dubai International. Lead programmer in a three-person team. Demonstration cut simulated taxiway time from 212 aircraft-minutes to zero."},
+  {name:"NASA Space Apps Challenge",when:"2026",project:"THEIA",link:"theia",
+   result:"Entry submitted — Team Ascension",verified:true,evidence:"https://github.com/ascensioneclipse/theia",
+   desc:"Ranks 53,070 Earth land patches against any lunar or Martian site across four mission-weighted axes. Validated by withholding 38 known analog sites from training."},
+  {name:"GMTK Game Jam",when:"2026",project:"Countdown",link:null,
+   result:"≈ top 2% in Enjoyment, by reported ratings",verified:false,evidence:"",
+   desc:"Game jam entry."},
+  {name:"Mini Jam 215: Phantoms",when:"2026",project:"Into The Deep End",link:"into-the-deep-end",
+   result:"Entry released",verified:true,evidence:"https://ralliye-studioes.itch.io/into-the-deep-end",
+   desc:"Underwater exploration game built solo in roughly 60 hours."},
+  {name:"Trijam",when:null,project:null,link:null,
+   result:"1st in Audio · 5th in Theme · 20th overall",verified:false,evidence:"",
+   desc:"Short-form game jam."},
+  {name:"Hackstead Winterfest",when:null,project:"GEOFF",link:"geoff",
+   result:"Participation",verified:false,evidence:"",
+   desc:"Winter emergency forecasting and scenario analysis for the Manali region."}
 ];
 
 var RESEARCH = [
-  { name:"IonFlow", status:"Published — citation pending", flag:"pend",
-    question:"Can electrodialysis meaningfully reduce total dissolved solids in a small-scale water treatment system?",
-    method:"Ion-selective membranes under an applied electrical potential; total dissolved solids measured over time.",
-    contribution:"", results:"", doi:"" },
-  { name:"EVELYN", status:"Manuscript submitted — under consideration", flag:"pend",
-    question:"", method:"", contribution:"", results:"",
-    doi:"", venue:"IEEE Transactions on Information Forensics and Security" },
-  { name:"Downforce Lab", status:"Ongoing research", flag:"rep",
-    question:"How does vehicle surface geometry determine the aerodynamic structures that generate downforce?",
-    method:"Computational fluid dynamics with large-eddy simulation.",
-    contribution:"", results:"", doi:"" },
-  { name:"BOB", status:"Ongoing research", flag:"rep",
-    question:"Which Erdős problems yield to computational search and structural analysis?",
-    method:"Algorithmic exploration in C++ and Python.",
-    contribution:"", results:"", doi:"" },
-  { name:"Storm Mahanadi", status:"Ongoing research", flag:"rep",
-    question:"Can storm surge conditions be predicted usefully from available environmental data?",
-    method:"Computational environmental modelling.",
-    contribution:"", results:"", doi:"" }
+  {name:"THEIA",status:"Released — code and data public",flag:"ok",link:"theia",
+   question:"For any site on the Moon or Mars, which places on Earth are most alike on the properties that matter for the mission, and how sure can we be?",
+   method:"Self-supervised contrastive learning over 132,098 same-scale terrain patches, a five-network ensemble for uncertainty, and four mission-weighted matching axes.",
+   results:"Withheld Mars analogs scored 86.1 vs 69.8 for random land (p = 0.0005); withheld Moon analogs 84.3 vs 69.9 (p = 0.005).",
+   doi:"https://github.com/ascensioneclipse/theia",doiLabel:"Repository"},
+  {name:"IonFlow",status:"Published — citation pending",flag:"pend",
+   question:"Can electrodialysis meaningfully reduce total dissolved solids in a small-scale water treatment system?",
+   method:"Ion-selective membranes under an applied electrical potential; total dissolved solids measured over time.",
+   results:"",doi:""},
+  {name:"EVELYN",status:"Manuscript submitted — under consideration",flag:"pend",
+   venue:"IEEE Transactions on Information Forensics and Security",
+   question:"",method:"",results:"",doi:""},
+  {name:"Downforce Lab",status:"Ongoing",flag:"rep",link:"downforce-lab",
+   question:"How does vehicle surface geometry determine the aerodynamic structures that generate downforce?",
+   method:"Computational fluid dynamics with large-eddy simulation; 2D downforce estimates per square metre.",
+   results:"",doi:""},
+  {name:"BOB",status:"Ongoing",flag:"rep",link:"bob",
+   question:"Which Erdős problems yield to computational search and structural analysis?",
+   method:"Algorithmic exploration in C++ and Python.",results:"",doi:""},
+  {name:"Storm Mahanadi",status:"Ongoing",flag:"rep",link:"storm-mahanadi",
+   question:"Can storm surge conditions be predicted usefully from available environmental data?",
+   method:"Computational environmental modelling.",results:"",doi:""}
 ];
 
 var LEADERSHIP = [
-  { role:"School Prefect", when:"2025–2026", desc:"" },
-  { role:"Mars House", when:null, desc:"" },
-  { role:"Student Council", when:null, desc:"" },
-  { role:"Quiz organisation and event management", when:null, desc:"" },
-  { role:"Volunteering and community service", when:null, desc:"" }
+  {role:"School Prefect",when:"2025–2026",desc:""},
+  {role:"Mars House",when:null,desc:""},
+  {role:"Student Council",when:null,desc:""},
+  {role:"Quiz organisation and event management",when:null,desc:""},
+  {role:"Volunteering and community service",when:null,desc:""}
 ];
 
 var EXPERIENCE = [
-  { role:"Founder", org:"Ralliye Studios", when:"2023 — present",
-    desc:"Independent game studio. Seven released titles, all playable in a browser." },
-  { role:"Founder", org:"Art Of Motorsport", when:"2021 — present", desc:"" },
-  { role:"Academic Content Production Manager", org:"ZNotes", when:null, desc:"" }
+  {role:"Founder",org:"Ralliye Studios",when:"2023 — present",desc:"Independent game studio. Seven released titles, all playable in a browser."},
+  {role:"Founder",org:"Art Of Motorsport",when:"2021 — present",desc:""},
+  {role:"Academic Content Production Manager",org:"ZNotes",when:null,desc:""}
 ];
 
 var SKILLS = [
-  { group:"Programming", items:["Python","C++","C#","JavaScript","HTML / CSS"] },
-  { group:"Software engineering", items:["Desktop applications","Interface engineering","Web applications"] },
-  { group:"Game development", items:["Unity","HTML5","Game design","Pixel art","Audio production"] },
-  { group:"Simulation & physics", items:["Vehicle dynamics","Computational fluid dynamics","Large-eddy simulation","Rigidbody / PhysX"] },
-  { group:"Machine learning", items:["Terrain classification","Geospatial analysis","Statistical validation"] },
-  { group:"Computational research", items:["Numerical modelling","Optimisation","Algorithms","Number theory"] }
+  {group:"Programming",items:["Python","C++","C#","JavaScript","HTML / CSS"]},
+  {group:"Software engineering",items:["Desktop applications","Web applications","Streamlit","Interface engineering"]},
+  {group:"Game development",items:["Unity","HTML5","Game design","Pixel art","Audio production"]},
+  {group:"Simulation & physics",items:["Vehicle dynamics","Computational fluid dynamics","Large-eddy simulation","3D digital twins"]},
+  {group:"Machine learning",items:["Self-supervised contrastive learning","Ensembles and uncertainty","Saliency and explainability"]},
+  {group:"Computational research",items:["Statistical validation","Ablation studies","Optimisation","Geospatial analysis"]}
 ];
 
 /* ═══════════════════ helpers ═══════════════════ */
 
 var ROUTES = [
-  { path:"/",            label:"Home" },
-  { path:"/projects",    label:"Projects" },
-  { path:"/quizzing",    label:"Quizzing" },
-  { path:"/academic",    label:"Academic" },
-  { path:"/hackathons",  label:"Hackathons" },
-  { path:"/research",    label:"Research" },
-  { path:"/leadership",  label:"Leadership" },
-  { path:"/experience",  label:"Experience" }
+  {path:"/",label:"Home"},{path:"/projects",label:"Projects"},{path:"/quizzing",label:"Quizzing"},
+  {path:"/academic",label:"Academic"},{path:"/hackathons",label:"Hackathons"},{path:"/research",label:"Research"},
+  {path:"/leadership",label:"Leadership"},{path:"/experience",label:"Experience"}
 ];
 
-function esc(s){
-  return String(s==null?"":s).replace(/[&<>"']/g,function(c){
-    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
-  });
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function yr(y){return y==null?"—":y;}
+function vchip(v){return v?'<span class="chip ok">Verified</span>':'<span class="chip rep">Reported</span>';}
+function pcls(p){return p===1?"p1":p===2?"p2":p===3?"p3":"p4";}
+function schip(s){var m={"Released":"live","In development":"dev","Prototype":"dev","Ongoing research":"rep","Published":"pend"};return '<span class="chip '+(m[s]||"rep")+'">'+esc(s)+'</span>';}
+function src(url){return url?' <a href="'+esc(url)+'" class="mono" style="color:var(--blue)">Source ↗</a>':"";}
+function colour(i){return ["red","yellow","blue"][i%3];}
+function byYear(a,b){if(a.year==null)return 1;if(b.year==null)return -1;return b.year-a.year;}
+function find(id){return PROJECTS.filter(function(p){return p.id===id;})[0];}
+
+function head(num,color,title,aside){
+  return '<div class="phead"><div class="shell"><div class="phead-grid"><div><div class="tag"><i style="background:'+color+'"></i><span class="mono">'+esc(num)+'</span></div><h2>'+title+'</h2></div><aside>'+esc(aside)+'</aside></div></div></div>';
 }
-function yr(y){ return y==null ? "—" : y; }
-function vchip(v){ return v ? '<span class="chip ok">Verified</span>'
-                            : '<span class="chip rep">Reported</span>'; }
-function placeClass(p){ return p===1?"p1":p===2?"p2":p===3?"p3":"p4"; }
-function placeLabel(p){ return p===1?"First":p===2?"Second":p===3?"Third":"Placed"; }
-function statusChip(s){
-  var m={"Released":"live","In development":"dev","Prototype":"dev",
-         "Ongoing research":"rep","Published":"pend"};
-  return '<span class="chip '+(m[s]||"rep")+'">'+esc(s)+'</span>';
+
+function card(p,i){
+  var thumb = p.cover ? p.cover : (p.shots && p.shots.length ? p.shots[0].src : null);
+  return '<a class="card" href="#/project/'+p.id+'">'+
+    (thumb?'<div class="frame"><img loading="lazy" decoding="async" class="'+(p.pixel?"px":"")+'" alt="'+esc(p.name)+'" src="'+esc(thumb)+'"></div>':'')+
+    '<div class="bar '+colour(i)+'"></div><div class="body"><div style="margin-bottom:10px">'+schip(p.status)+'</div>'+
+    '<h3>'+esc(p.name)+'</h3><div class="mono cat">'+esc(p.sub)+'</div><p>'+esc(p.blurb)+'</p>'+
+    '<div class="go">View <span>→</span></div></div></a>';
 }
-function evidenceLink(url){
-  return url ? ' <a href="'+esc(url)+'" class="mono" style="color:var(--blue)">Source ↗</a>' : "";
-}
-function pageHead(num,color,title,aside){
-  return '<div class="phead"><div class="shell"><div class="phead-grid">'+
-    '<div><div class="tag"><i style="background:'+color+'"></i>'+
-    '<span class="mono">'+esc(num)+'</span></div><h2>'+title+'</h2></div>'+
-    '<aside>'+esc(aside)+'</aside></div></div></div>';
-}
-function cardColour(i){ return ["red","yellow","blue"][i%3]; }
 
 /* ═══════════════════ views ═══════════════════ */
 
-function viewHome(){
-  var featured = ["into-the-deep-end","atlas","theia","adab","geoff","mutual"]
-    .map(function(id){ return PROJECTS.filter(function(p){return p.id===id;})[0]; })
-    .filter(Boolean);
-
-  var cards = featured.map(function(p,i){
-    return '<a class="card" href="#/project/'+p.id+'">'+
-      (p.cover ? '<div class="frame"><img loading="lazy" decoding="async" alt="'+esc(p.name)+' cover art" src="'+esc(p.cover)+'"></div>' : '')+
-      '<div class="bar '+cardColour(i)+'"></div><div class="body">'+
-      '<h3>'+esc(p.name)+'</h3><div class="mono cat">'+esc(p.sub)+'</div>'+
-      '<p>'+esc(p.blurb)+'</p>'+
-      '<div class="go">View <span>→</span></div></div></a>';
+function home(){
+  var feat = ["atlas","theia","downforce-lab","into-the-deep-end","adab","geoff"].map(find).filter(Boolean);
+  var recent = QUIZZING.slice().sort(byYear).slice(0,4).map(function(q){
+    return '<tr><td class="name">'+esc(q.comp)+'</td><td class="d"><span class="place '+pcls(q.place)+'">'+esc(q.note)+'</span></td><td class="y">'+yr(q.year)+'</td></tr>';
   }).join("");
-
-  var recent = [].concat(QUIZZING).slice(0,3).map(function(q){
-    return '<tr><td class="name">'+esc(q.comp)+'</td>'+
-      '<td class="d"><span class="place '+placeClass(q.place)+'">'+esc(q.note)+'</span></td>'+
-      '<td class="y">'+yr(q.year)+'</td></tr>';
-  }).join("");
-
-  return '<div class="hero"><div class="shell hero-grid">'+
-    '<div><span class="mono">Ralliye Studios — Sharjah, UAE</span>'+
+  return '<div class="hero"><div class="shell hero-grid"><div>'+
+    '<span class="mono kicker">Ralliye Studios — Sharjah, UAE</span>'+
     '<h1>Games,<br><span class="r">Simulation</span>,<br>and the <span class="b">Physics</span><br>Underneath.</h1>'+
     '<p>Independent developer and researcher. Seven released games, all playable in a browser — code, design, art and audio are mine.</p>'+
-    '<p>Away from games I write simulation code: vehicle dynamics, computational fluid dynamics, and terrain classification against planetary datasets.</p>'+
-    '<div><a class="btn red" href="'+EVIDENCE.itch+'">itch.io ↗</a>'+
-    '<a class="btn" href="'+EVIDENCE.gh+'">GitHub ↗</a></div></div>'+
-    '<div class="hero-art">'+heroArt()+'</div></div></div>'+
-
+    '<p>Away from games I build simulation and research tools: an airport digital twin, a planetary terrain model, a live aerodynamics solver.</p>'+
+    '<div><a class="btn red" href="'+EV.itch+'">itch.io ↗</a><a class="btn" href="'+EV.gh+'">GitHub ↗</a></div></div>'+
+    '<div class="hero-art">'+art()+'</div></div></div>'+
     '<div class="band">'+
     '<div><span class="mono">01</span><h3>Games</h3><p>Seven released under Ralliye Studios, all playable in a browser.</p></div>'+
-    '<div><span class="mono">02</span><h3>Simulation</h3><p>Vehicle dynamics, computational fluid dynamics, logistics optimisation.</p></div>'+
-    '<div><span class="mono">03</span><h3>Research</h3><p>Terrain classification against planetary data, electrodialysis, computational number theory.</p></div>'+
-    '</div>'+
-
-    '<section><div class="shell">'+
-    '<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:16px;margin-bottom:32px">'+
-    '<h2 style="font-size:clamp(28px,4vw,44px)">Featured Work</h2>'+
-    '<a class="mono" href="#/projects" style="color:var(--red)">All projects →</a></div>'+
-    '<div class="cards">'+cards+'</div></div></section>'+
-
-    '<section style="border-top:3px solid var(--ink)"><div class="shell">'+
-    '<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:16px;margin-bottom:28px">'+
-    '<h2 style="font-size:clamp(28px,4vw,44px)">Recent Results</h2>'+
-    '<a class="mono" href="#/quizzing" style="color:var(--red)">Full record →</a></div>'+
+    '<div><span class="mono">02</span><h3>Simulation</h3><p>Airport digital twin, vehicle dynamics, computational fluid dynamics.</p></div>'+
+    '<div><span class="mono">03</span><h3>Research</h3><p>Planetary terrain analogs, electrodialysis, computational number theory.</p></div></div>'+
+    '<section><div class="shell"><div class="more"><h2>Featured Work</h2><a class="mono" href="#/projects">All projects →</a></div>'+
+    '<div class="cards">'+feat.map(card).join("")+'</div></div></section>'+
+    '<section style="border-top:3px solid var(--ink)"><div class="shell"><div class="more"><h2>Recent Results</h2><a class="mono" href="#/quizzing">Full record →</a></div>'+
     '<table><tbody>'+recent+'</tbody></table></div></section>';
 }
 
-function heroArt(){
-  return '<svg viewBox="0 0 440 560" role="img" aria-label="Geometric composition of squares, circles and bars">'+
-    '<rect x="0" y="0" width="168" height="214" fill="#e03127"/>'+
-    '<rect x="300" y="0" width="140" height="128" fill="#2a5caa"/>'+
-    '<circle cx="236" cy="232" r="122" fill="#f2c230"/>'+
-    '<rect x="0" y="252" width="100" height="100" fill="#1a1a18"/>'+
-    '<rect x="168" y="0" width="14" height="560" fill="#1a1a18"/>'+
-    '<rect x="0" y="420" width="440" height="14" fill="#1a1a18"/>'+
+function art(){
+  return '<svg viewBox="0 0 440 560" role="img" aria-label="Geometric composition">'+
+    '<rect x="0" y="0" width="168" height="214" fill="#e03127"/><rect x="300" y="0" width="140" height="128" fill="#2a5caa"/>'+
+    '<circle cx="236" cy="232" r="122" fill="#f2c230"/><rect x="0" y="252" width="100" height="100" fill="#1a1a18"/>'+
+    '<rect x="168" y="0" width="14" height="560" fill="#1a1a18"/><rect x="0" y="420" width="440" height="14" fill="#1a1a18"/>'+
     '<circle cx="352" cy="330" r="62" fill="none" stroke="#1a1a18" stroke-width="14"/>'+
-    '<rect x="236" y="470" width="204" height="62" fill="#e03127"/>'+
-    '<rect x="0" y="470" width="120" height="62" fill="#2a5caa"/>'+
+    '<rect x="236" y="470" width="204" height="62" fill="#e03127"/><rect x="0" y="470" width="120" height="62" fill="#2a5caa"/>'+
     '<path d="M182 560 L440 160" stroke="#1a1a18" stroke-width="4" fill="none"/>'+
-    '<text transform="rotate(-57 208 398)" x="208" y="398" font-family="Jost,Futura,sans-serif" '+
-    'font-size="34" font-weight="700" letter-spacing="2" fill="#1a1a18">RALLIYE</text>'+
+    '<text transform="rotate(-57 208 398)" x="208" y="398" font-family="Jost,Futura,sans-serif" font-size="34" font-weight="700" letter-spacing="2" fill="#1a1a18">RALLIYE</text>'+
     '<text x="24" y="508" font-family="JetBrains Mono,monospace" font-size="15" font-weight="700" letter-spacing="2" fill="#f4f1e9">EST.</text>'+
     '<text x="256" y="510" font-family="JetBrains Mono,monospace" font-size="15" font-weight="700" letter-spacing="2" fill="#f4f1e9">STUDIOS</text></svg>';
 }
 
-var projFilter = "All";
-function viewProjects(){
-  var cats = ["All","Games","Simulation","Research","Software"];
-  var list = PROJECTS.filter(function(p){ return projFilter==="All" || p.cat===projFilter; });
-
-  var buttons = cats.map(function(c){
-    return '<button data-pfilter="'+c+'" aria-pressed="'+(projFilter===c)+'">'+c+'</button>';
-  }).join("");
-
-  var cards = list.map(function(p,i){
-    return '<a class="card" href="#/project/'+p.id+'">'+
-      (p.cover ? '<div class="frame"><img loading="lazy" decoding="async" alt="'+esc(p.name)+' cover art" src="'+esc(p.cover)+'"></div>' : '')+
-      '<div class="bar '+cardColour(i)+'"></div><div class="body">'+
-      '<div style="margin-bottom:10px">'+statusChip(p.status)+'</div>'+
-      '<h3>'+esc(p.name)+'</h3><div class="mono cat">'+esc(p.sub)+'</div>'+
-      '<p>'+esc(p.blurb)+'</p><div class="go">View <span>→</span></div></div></a>';
-  }).join("");
-
-  return pageHead("01 — Projects","#e03127","Project<br>Directory",
-    "Games, simulation work and computational research. Status chips distinguish released work from prototypes and ongoing research.")+
-    '<section><div class="shell">'+
-    '<div class="filters" style="margin-bottom:28px">'+buttons+'</div>'+
-    '<div class="cards">'+cards+'</div></div></section>';
+var pf="All";
+function projects(){
+  var cats=["All","Simulation","Research","Games","Software"];
+  var list=PROJECTS.filter(function(p){return pf==="All"||p.cat===pf;});
+  return head("01 — Projects","#e03127","Project<br>Directory","Simulation tools, computational research and games. Status chips separate released work from prototypes and ongoing research.")+
+    '<section><div class="shell"><div class="filters">'+cats.map(function(c){return '<button data-pf="'+c+'" aria-pressed="'+(pf===c)+'">'+c+'</button>';}).join("")+'</div>'+
+    '<div class="cards">'+list.map(card).join("")+'</div></div></section>';
 }
 
-function viewProject(id){
-  var p = PROJECTS.filter(function(x){return x.id===id;})[0];
-  if(!p) return viewMissing();
-  var d = p.detail || {};
-
-  function blk(title,body){
-    return body ? '<div class="blk"><h3>'+title+'</h3><p>'+esc(body)+'</p></div>' : "";
-  }
-
-  var body = blk("Overview",d.overview)+blk("Problem",d.problem)+
-             blk("My contribution",d.contribution)+blk("Technical architecture",d.architecture)+
-             blk("Development process",d.process)+blk("Challenges",d.challenges);
-  if(!body) body = '<p style="color:var(--ink-3)">Write-up in progress.</p>';
-
-  var links = (p.links||[]).map(function(l){
-    return '<a class="btn'+(l.primary?" red":"")+'" href="'+esc(l.url)+'">'+esc(l.label)+' ↗</a>';
-  }).join("");
-
-  return pageHead("Project","#2a5caa",esc(p.name),p.blurb||"")+
-    '<div class="shell"><div class="detail">'+
-    '<div><a class="back" href="#/projects">← All projects</a>'+
-    (p.cover ? '<div style="border:3px solid var(--ink);margin:24px 0 32px"><img alt="'+esc(p.name)+' cover art" src="'+esc(p.cover)+'" style="image-rendering:pixelated"></div>' : '<div style="height:24px"></div>')+
-    body+links+'</div>'+
-    '<div class="sidebar">'+
-    '<div><span class="mono">Status</span>'+statusChip(p.status)+'</div>'+
+function project(id){
+  var p=find(id); if(!p) return missing();
+  var d=p.detail||{};
+  function blk(t,b){return b?'<div class="blk"><h3>'+t+'</h3><p>'+esc(b)+'</p></div>':"";}
+  var body=blk("Overview",d.overview)+blk("Problem",d.problem)+blk("My contribution",d.contribution)+
+           blk("Technical architecture",d.architecture)+blk("Results and validation",d.results)+
+           blk("Development process",d.process)+blk("Challenges",d.challenges)+blk("Limits and integrity",d.integrity);
+  if(!body) body='<p style="color:var(--ink-3)">Write-up in progress.</p>';
+  var gallery = p.shots&&p.shots.length
+    ? '<div class="shots">'+p.shots.map(function(s){return '<figure><img loading="lazy" decoding="async" alt="'+esc(s.cap)+'" src="'+esc(s.src)+'"><figcaption class="mono">'+esc(s.cap)+'</figcaption></figure>';}).join("")+'</div>'
+    : p.cover ? '<div class="cover"><img class="'+(p.pixel?"px":"")+'" alt="'+esc(p.name)+'" src="'+esc(p.cover)+'"></div>' : '<div style="height:24px"></div>';
+  var links=(p.links||[]).map(function(l){return '<a class="btn'+(l.primary?" red":"")+'" href="'+esc(l.url)+'">'+esc(l.label)+' ↗</a>';}).join("");
+  return head("Project","#2a5caa",esc(p.name),p.blurb||"")+
+    '<div class="shell"><div class="detail"><div><a class="back" href="#/projects">← All projects</a>'+gallery+body+links+'</div>'+
+    '<div class="sidebar"><div><span class="mono">Status</span>'+schip(p.status)+'</div>'+
     '<div><span class="mono">Category</span>'+esc(p.cat)+'</div>'+
     '<div><span class="mono">Year</span>'+yr(p.year)+'</div>'+
-    '<div><span class="mono">Technologies</span><div class="taglist">'+
-    (p.tech||[]).map(function(t){return '<span>'+esc(t)+'</span>';}).join("")+'</div></div>'+
-    '</div></div></div>';
+    '<div><span class="mono">Technologies</span><div class="taglist">'+(p.tech||[]).map(function(t){return '<span>'+esc(t)+'</span>';}).join("")+'</div></div></div>'+
+    '</div></div>';
 }
 
-var quizFilter = "All";
-function viewQuizzing(){
-  var opts = ["All","First","Second","Third","Other"];
-  var rows = QUIZZING.filter(function(q){
-    if(quizFilter==="All") return true;
-    if(quizFilter==="First")  return q.place===1;
-    if(quizFilter==="Second") return q.place===2;
-    if(quizFilter==="Third")  return q.place===3;
-    return q.place>3 || q.place==null;
-  }).sort(function(a,b){
-    if(a.year==null) return 1; if(b.year==null) return -1; return b.year-a.year;
-  });
-
-  var buttons = opts.map(function(c){
-    return '<button data-qfilter="'+c+'" aria-pressed="'+(quizFilter===c)+'">'+c+'</button>';
-  }).join("");
-
-  var body = rows.length ? rows.map(function(q){
-    return '<tr><td class="name">'+esc(q.comp)+'</td>'+
-      '<td class="d"><span class="place '+placeClass(q.place)+'">'+esc(q.note)+'</span><br>'+
-      '<span style="display:inline-block;margin-top:8px">'+vchip(q.verified)+evidenceLink(q.evidence)+'</span></td>'+
-      '<td class="y">'+yr(q.year)+'</td></tr>';
-  }).join("") : '<tr><td colspan="3" style="color:var(--ink-3)">No results in this category.</td></tr>';
-
-  return pageHead("02 — Quizzing","#f2c230","Competitive<br>Quizzing",
-    "Full competitive record, newest first. Years shown as a dash have not been established and are deliberately left blank.")+
-    '<section><div class="shell">'+
-    '<div class="filters" style="margin-bottom:28px">'+buttons+'</div>'+
-    '<table><thead><tr><th>Competition</th><th>Result</th><th style="text-align:right">Year</th></tr></thead>'+
-    '<tbody>'+body+'</tbody></table>'+
-    '<p class="note">To add a result, append one object to the <code>QUIZZING</code> array in the script.</p>'+
-    '</div></section>';
+var qf="All";
+function quizzing(){
+  var opts=["All","First","Second","Third","Other"];
+  var rows=QUIZZING.filter(function(q){
+    if(qf==="All")return true; if(qf==="First")return q.place===1; if(qf==="Second")return q.place===2;
+    if(qf==="Third")return q.place===3; return !(q.place>=1&&q.place<=3);
+  }).sort(byYear);
+  var body=rows.length?rows.map(function(q){
+    return '<tr><td class="name">'+esc(q.comp)+'</td><td class="d"><span class="place '+pcls(q.place)+'">'+esc(q.note)+'</span><br><span style="display:inline-block;margin-top:8px">'+vchip(q.verified)+src(q.evidence)+'</span></td><td class="y">'+yr(q.year)+'</td></tr>';
+  }).join(""):'<tr><td colspan="3" style="color:var(--ink-3)">No results in this category yet.</td></tr>';
+  return head("02 — Quizzing","#f2c230","Competitive<br>Quizzing","Full competitive record, newest first. A dash means the year has not been established and is deliberately left blank.")+
+    '<section><div class="shell"><div class="filters">'+opts.map(function(c){return '<button data-qf="'+c+'" aria-pressed="'+(qf===c)+'">'+c+'</button>';}).join("")+'</div>'+
+    '<table><thead><tr><th>Competition</th><th>Result</th><th style="text-align:right">Year</th></tr></thead><tbody>'+body+'</tbody></table></div></section>';
 }
 
-function viewAcademic(){
-  var rows = ACADEMIC.slice().sort(function(a,b){
-    if(a.year==null) return 1; if(b.year==null) return -1; return b.year-a.year;
-  }).map(function(a){
-    return '<tr><td class="name">'+esc(a.comp)+'</td>'+
-      '<td class="d">'+esc(a.result)+'<br><span style="display:inline-block;margin-top:8px">'+
-      '<span class="chip rep">'+esc(a.cat)+'</span>'+vchip(a.verified)+evidenceLink(a.evidence)+'</span></td>'+
-      '<td class="y">'+yr(a.year)+'</td></tr>';
+function academic(){
+  var rows=ACADEMIC.slice().sort(byYear).map(function(a){
+    return '<tr><td class="name">'+esc(a.comp)+'</td><td class="d">'+esc(a.result)+'<br><span style="display:inline-block;margin-top:8px"><span class="chip rep">'+esc(a.cat)+'</span>'+vchip(a.verified)+src(a.evidence)+'</span></td><td class="y">'+yr(a.year)+'</td></tr>';
   }).join("");
-
-  return pageHead("03 — Academic","#2a5caa","Olympiads &<br>Recognition",
-    "Olympiads, academic competitions and selections.")+
-    '<section><div class="shell"><table>'+
-    '<thead><tr><th>Competition</th><th>Result</th><th style="text-align:right">Year</th></tr></thead>'+
-    '<tbody>'+rows+'</tbody></table></div></section>';
+  return head("03 — Academic","#2a5caa","Olympiads &amp;<br>Recognition","Olympiads, academic competitions and selections.")+
+    '<section><div class="shell"><table><thead><tr><th>Competition</th><th>Result</th><th style="text-align:right">Year</th></tr></thead><tbody>'+rows+'</tbody></table></div></section>';
 }
 
-function viewHackathons(){
-  var items = HACKATHONS.map(function(h){
-    return '<article><div><div class="when">'+esc(h.when||"—")+'</div></div>'+
-      '<div><h3>'+esc(h.name)+'</h3>'+
-      (h.project ? '<div class="mono" style="color:var(--ink-3);margin-bottom:10px">Project — '+esc(h.project)+'</div>' : '')+
-      '<p style="margin-bottom:12px"><strong>'+esc(h.result)+'</strong></p>'+
-      (h.desc ? '<p>'+esc(h.desc)+'</p>' : '')+
-      '<div style="margin-top:12px">'+vchip(h.verified)+evidenceLink(h.evidence)+'</div></div></article>';
+function hackathons(){
+  var items=HACKATHONS.map(function(h){
+    var proj=h.project?(h.link?'<a href="#/project/'+h.link+'" style="color:var(--red)">'+esc(h.project)+' →</a>':esc(h.project)):"";
+    return '<article><div><div class="when">'+esc(h.when||"—")+'</div></div><div><h3>'+esc(h.name)+'</h3>'+
+      (proj?'<span class="mono sub2">Project — '+proj+'</span>':'')+
+      '<p style="margin-bottom:12px;color:var(--ink)"><strong>'+esc(h.result)+'</strong></p>'+(h.desc?'<p>'+esc(h.desc)+'</p>':'')+
+      '<div style="margin-top:12px">'+vchip(h.verified)+src(h.evidence)+'</div></div></article>';
   }).join("");
-
-  return pageHead("04 — Hackathons","#e03127","Hackathons &<br>Game Jams",
-    "Placements are listed separately from participation. Where only participation is established, that is what is shown.")+
+  return head("04 — Hackathons","#e03127","Hackathons &amp;<br>Game Jams","Placements are listed separately from participation. Where only participation is established, that is what is shown.")+
     '<section><div class="shell"><div class="tl">'+items+'</div></div></section>';
 }
 
-function viewResearch(){
-  var items = RESEARCH.map(function(r){
-    function blk(t,b){ return b ? '<div style="margin-top:14px"><div class="mono" style="color:var(--ink-3);margin-bottom:5px">'+t+'</div><p>'+esc(b)+'</p></div>' : ""; }
-    return '<article><div><div class="when">'+
-      '<span class="chip '+esc(r.flag)+'">'+esc(r.status)+'</span></div></div>'+
-      '<div><h3>'+esc(r.name)+'</h3>'+
-      (r.venue ? '<div class="mono" style="color:var(--ink-3);margin-bottom:10px">'+esc(r.venue)+'</div>' : '')+
-      blk("Research question",r.question)+blk("Methodology",r.method)+
-      blk("My contribution",r.contribution)+blk("Results",r.results)+
-      (r.doi ? '<a class="btn" href="'+esc(r.doi)+'">DOI ↗</a>' : '')+
+function research(){
+  var items=RESEARCH.map(function(r){
+    function b(t,x){return x?'<div style="margin-top:14px"><div class="mono" style="color:var(--ink-3);margin-bottom:5px">'+t+'</div><p>'+esc(x)+'</p></div>':"";}
+    return '<article><div><span class="chip '+esc(r.flag)+'">'+esc(r.status)+'</span></div><div><h3>'+esc(r.name)+'</h3>'+
+      (r.venue?'<span class="mono sub2">'+esc(r.venue)+'</span>':'')+
+      b("Research question",r.question)+b("Methodology",r.method)+b("Results",r.results)+
+      (r.doi?'<a class="btn" href="'+esc(r.doi)+'">'+esc(r.doiLabel||"DOI")+' ↗</a>':'')+
+      (r.link?'<a class="btn" href="#/project/'+r.link+'" style="background:none;color:var(--ink);box-shadow:inset 0 0 0 3px var(--ink)">Project page →</a>':'')+
       '</div></article>';
   }).join("");
-
-  return pageHead("05 — Research","#f2c230","Research &<br>Publications",
-    "Publication status is stated for every entry. A submitted manuscript is never described as published.")+
-    '<section><div class="shell"><div class="tl">'+items+'</div>'+
-    '<p class="note">Entries marked “citation pending” need a journal, date and DOI before a reader can verify them.</p>'+
-    '</div></section>';
+  return head("05 — Research","#f2c230","Research &amp;<br>Publications","Publication status is stated for every entry. A submitted manuscript is never described as published.")+
+    '<section><div class="shell"><div class="tl">'+items+'</div><p class="note">“Citation pending” means a journal, date and DOI are still needed before a reader can verify the entry.</p></div></section>';
 }
 
-function viewLeadership(){
-  var items = LEADERSHIP.map(function(l){
-    return '<article><div><div class="when">'+esc(l.when||"—")+'</div></div>'+
-      '<div><h3>'+esc(l.role)+'</h3>'+(l.desc?'<p>'+esc(l.desc)+'</p>':'')+'</div></article>';
-  }).join("");
-  return pageHead("06 — Leadership","#2a5caa","Leadership<br>& Service",
-    "School and community roles.")+
-    '<section><div class="shell"><div class="tl">'+items+'</div></div></section>';
+function leadership(){
+  return head("06 — Leadership","#2a5caa","Leadership<br>&amp; Service","School and community roles.")+
+    '<section><div class="shell"><div class="tl">'+LEADERSHIP.map(function(l){
+      return '<article><div><div class="when">'+esc(l.when||"—")+'</div></div><div><h3>'+esc(l.role)+'</h3>'+(l.desc?'<p>'+esc(l.desc)+'</p>':'')+'</div></article>';
+    }).join("")+'</div></div></section>';
 }
 
-function viewExperience(){
-  var roles = EXPERIENCE.map(function(e){
-    return '<article><div><div class="when">'+esc(e.when||"—")+'</div></div>'+
-      '<div><h3>'+esc(e.role)+'</h3>'+
-      '<div class="mono" style="color:var(--ink-3);margin-bottom:10px">'+esc(e.org)+'</div>'+
-      (e.desc?'<p>'+esc(e.desc)+'</p>':'')+'</div></article>';
-  }).join("");
-
-  var skills = SKILLS.map(function(s){
-    return '<div><h3>'+esc(s.group)+'</h3><ul>'+
-      s.items.map(function(i){return '<li>'+esc(i)+'</li>';}).join("")+'</ul></div>';
-  }).join("");
-
-  return pageHead("07 — Experience","#e03127","Experience<br>& Skills",
-    "Roles and technical capability.")+
-    '<section><div class="shell"><div class="tl">'+roles+'</div></div></section>'+
-    '<section style="border-top:3px solid var(--ink)"><div class="shell">'+
-    '<h2 style="font-size:clamp(28px,4vw,44px);margin-bottom:28px">Technical Skills</h2>'+
-    '<div class="skills">'+skills+'</div></div></section>';
+function experience(){
+  return head("07 — Experience","#e03127","Experience<br>&amp; Skills","Roles and technical capability.")+
+    '<section><div class="shell"><div class="tl">'+EXPERIENCE.map(function(e){
+      return '<article><div><div class="when">'+esc(e.when||"—")+'</div></div><div><h3>'+esc(e.role)+'</h3><span class="mono sub2">'+esc(e.org)+'</span>'+(e.desc?'<p>'+esc(e.desc)+'</p>':'')+'</div></article>';
+    }).join("")+'</div></div></section>'+
+    '<section style="border-top:3px solid var(--ink)"><div class="shell"><div class="more"><h2>Technical Skills</h2></div><div class="skills">'+
+    SKILLS.map(function(s){return '<div><h3>'+esc(s.group)+'</h3><ul>'+s.items.map(function(i){return '<li>'+esc(i)+'</li>';}).join("")+'</ul></div>';}).join("")+
+    '</div></div></section>';
 }
 
-function viewMissing(){
-  return pageHead("404","#e03127","Not<br>Found","That page does not exist.")+
-    '<section><div class="shell"><a class="btn red" href="#/">Back home</a></div></section>';
+function missing(){
+  return head("404","#e03127","Not<br>Found","That page does not exist.")+'<section><div class="shell"><a class="btn red" href="#/">Back home</a></div></section>';
 }
 
 /* ═══════════════════ router ═══════════════════ */
 
-var app = document.getElementById("app");
-var tabs = document.getElementById("tabs");
-var drawerList = document.getElementById("drawerList");
-var drawer = document.getElementById("drawer");
-var burger = document.getElementById("burger");
+var app=document.getElementById("app"),tabs=document.getElementById("tabs"),
+    dl=document.getElementById("drawerList"),drawer=document.getElementById("drawer"),burger=document.getElementById("burger");
 
-function buildNav(active){
-  var html = ROUTES.map(function(r){
-    var cur = (r.path===active) ? ' aria-current="page"' : "";
-    return '<li><a href="#'+r.path+'"'+cur+'>'+r.label+'</a></li>';
-  }).join("");
-  tabs.innerHTML = html;
-  drawerList.innerHTML = html;
+function nav(active){
+  var h=ROUTES.map(function(r){return '<li><a href="#'+r.path+'"'+(r.path===active?' aria-current="page"':'')+'>'+r.label+'</a></li>';}).join("");
+  tabs.innerHTML=h; dl.innerHTML=h;
 }
 
-function render(){
-  var hash = location.hash.replace(/^#/,"") || "/";
-  var html, active = hash;
-
-  if(hash.indexOf("/project/")===0){
-    html = viewProject(hash.slice("/project/".length));
-    active = "/projects";
-  } else {
-    switch(hash){
-      case "/":           html = viewHome(); break;
-      case "/projects":   html = viewProjects(); break;
-      case "/quizzing":   html = viewQuizzing(); break;
-      case "/academic":   html = viewAcademic(); break;
-      case "/hackathons": html = viewHackathons(); break;
-      case "/research":   html = viewResearch(); break;
-      case "/leadership": html = viewLeadership(); break;
-      case "/experience": html = viewExperience(); break;
-      default:            html = viewMissing(); active = "";
-    }
+function render(keepScroll){
+  var hash=location.hash.replace(/^#/,"")||"/", html, active=hash;
+  if(hash.indexOf("/project/")===0){ html=project(hash.slice(9)); active="/projects"; }
+  else switch(hash){
+    case "/":html=home();break; case "/projects":html=projects();break;
+    case "/quizzing":html=quizzing();break; case "/academic":html=academic();break;
+    case "/hackathons":html=hackathons();break; case "/research":html=research();break;
+    case "/leadership":html=leadership();break; case "/experience":html=experience();break;
+    default:html=missing();active="";
   }
-
-  app.innerHTML = '<div class="fade">'+html+'</div>';
-  buildNav(active);
-  drawer.classList.remove("open");
-  burger.setAttribute("aria-expanded","false");
-  window.scrollTo(0,0);
-  app.focus && app.setAttribute("tabindex","-1");
+  app.innerHTML='<div class="fade">'+html+'</div>';
+  nav(active);
+  drawer.classList.remove("open"); burger.setAttribute("aria-expanded","false");
+  if(!keepScroll) window.scrollTo(0,0);
 }
 
 document.addEventListener("click",function(e){
-  var pf = e.target.closest && e.target.closest("[data-pfilter]");
-  if(pf){ projFilter = pf.getAttribute("data-pfilter"); render(); return; }
-  var qf = e.target.closest && e.target.closest("[data-qfilter]");
-  if(qf){ quizFilter = qf.getAttribute("data-qfilter"); render(); return; }
+  var t=e.target.closest&&e.target.closest("[data-pf],[data-qf]");
+  if(!t)return;
+  if(t.hasAttribute("data-pf")) pf=t.getAttribute("data-pf");
+  else qf=t.getAttribute("data-qf");
+  render(true);
 });
-
 burger.addEventListener("click",function(){
-  var open = drawer.classList.toggle("open");
-  burger.setAttribute("aria-expanded", open ? "true" : "false");
+  var o=drawer.classList.toggle("open"); burger.setAttribute("aria-expanded",o?"true":"false");
 });
-
-window.addEventListener("hashchange",render);
-render();
+window.addEventListener("hashchange",function(){render(false);});
+render(false);
 })();
 </script>
 
