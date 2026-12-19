@@ -3,541 +3,560 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gokul Prasath — Games & Simulation</title>
+<title>Gokul Prasath — Games, Simulation, Research</title>
 <meta name="description" content="Game developer and simulation programmer. Ralliye Studios.">
-<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300..900&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-6:24px; --sp-8:32px; --sp-12:48px; --sp-16:64px;
-    --ui: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    --display:"Jost","Futura","Century Gothic",Helvetica,Arial,sans-serif;
+    --sans:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --mono:"JetBrains Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;
+    --paper:#f4f1e9;
+    --ink:#1a1a18;
+    --ink-2:#55544e;
+    --ink-3:#8a897f;
+    --red:#e03127;
+    --yellow:#f2c230;
+    --blue:#2a5caa;
+    --rule:#1a1a18;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+       font-size:16.5px;line-height:1.5;letter-spacing:-.011em;
+       -webkit-font-smoothing:antialiased;overflow-x:hidden;font-synthesis-weight:none}
+  a{color:inherit;text-decoration:none}
+  img{display:block;width:100%}
+  ::selection{background:var(--red);color:var(--paper)}
+  :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 
-    --bg: #ffffff;
-    --bg-elev: #f5f5f7;
-    --label: #1d1d1f;
-    --label-2: #6e6e73;
-    --label-3: #8e8e93;
-    --hairline: rgba(0,0,0,.12);
-    --accent: #0071e3;
-    --mat: rgba(255,255,255,.72);
-    --mat-edge: rgba(255,255,255,.65);
+  .shell{max-width:1260px;margin:0 auto;padding:0 24px}
+  @media(min-width:768px){.shell{padding:0 40px}}
+  .mono{font-family:var(--mono);font-size:10.5px;font-weight:700;
+        letter-spacing:.16em;text-transform:uppercase}
+  h1,h2,h3,.mark,.index .n,td:first-child,.btn{font-family:var(--display)}
+
+  /* ── masthead ── */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:60;background:var(--paper);
+       border-bottom:3px solid var(--ink);padding-top:env(safe-area-inset-top)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:54px}
+  .mark{font-size:17px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;
+        display:flex;align-items:center;gap:9px}
+  .mark i{width:13px;height:13px;background:var(--red);border-radius:50%;display:block}
+  .nav ul{display:flex;list-style:none;gap:2px}
+  .nav li a{display:flex;align-items:center;min-height:44px;padding:0 11px;
+            font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.16em;
+            text-transform:uppercase;color:var(--ink);transition:background .16s,color .16s}
+  .nav li a:hover{background:var(--ink);color:var(--paper)}
+  @media(max-width:560px){.nav li a{padding:0 7px;font-size:9.5px;letter-spacing:.1em}}
+
+  /* ── hero ── */
+  .hero{padding:118px 0 0;border-bottom:3px solid var(--ink)}
+  .hero-grid{display:grid;grid-template-columns:1fr;gap:40px;align-items:center}
+  @media(min-width:900px){.hero-grid{grid-template-columns:1.15fr .85fr;gap:56px}}
+  h1{font-size:clamp(44px,8.4vw,96px);line-height:.88;font-weight:700;
+     letter-spacing:-.03em;text-transform:uppercase;margin-bottom:28px}
+  h1 .r{color:var(--red)}
+  h1 .b{color:var(--blue)}
+  .hero p{color:var(--ink-2);max-width:40ch}
+  .hero p+p{margin-top:14px}
+  .hero .mono{display:block;margin-bottom:20px;color:var(--red)}
+  .hero-art{padding-bottom:40px}
+  @media(min-width:900px){.hero-art{padding-bottom:0;align-self:stretch;display:flex;align-items:center}}
+  .hero-art svg{width:100%;height:auto;max-height:560px}
+
+  /* ── index strip ── */
+  .index{display:grid;grid-template-columns:repeat(2,1fr);border-bottom:3px solid var(--ink)}
+  @media(min-width:760px){.index{grid-template-columns:repeat(4,1fr)}}
+  .index div{padding:26px 24px;border-right:3px solid var(--ink);position:relative}
+  .index div:last-child{border-right:0}
+  @media(max-width:759px){
+    .index div:nth-child(2n){border-right:0}
+    .index div:nth-child(-n+2){border-bottom:3px solid var(--ink)}
   }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#000000; --bg-elev:#1c1c1e;
-      --label:#f5f5f7; --label-2:#aeaeb2; --label-3:#8e8e93;
-      --hairline: rgba(255,255,255,.14);
-      --accent:#0a84ff;
-      --mat: rgba(28,28,30,.68);
-      --mat-edge: rgba(255,255,255,.08);
-    }
+  @media(min-width:768px){.index div{padding:26px 40px}}
+  .index .n{font-size:clamp(36px,5vw,58px);font-weight:700;letter-spacing:-.04em;
+            line-height:1;font-variant-numeric:tabular-nums}
+  .index div:nth-child(1) .n{color:var(--red)}
+  .index div:nth-child(2) .n{color:var(--ink)}
+  .index div:nth-child(3) .n{color:var(--blue)}
+  .index div:nth-child(4) .n{color:var(--ink)}
+  .index .l{margin-top:9px;color:var(--ink)}
+
+  /* ── sections ── */
+  section{padding:76px 0;border-bottom:3px solid var(--ink)}
+  .sec-head{display:grid;grid-template-columns:1fr;gap:18px;margin-bottom:44px}
+  @media(min-width:900px){.sec-head{grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}}
+  .sec-head .tag{display:flex;align-items:center;gap:13px;margin-bottom:16px}
+  .sec-head .tag i{width:28px;height:28px;display:block;flex:0 0 auto}
+  .i-red{background:var(--red);border-radius:50%}
+  .i-blue{background:var(--blue)}
+  .i-yellow{background:var(--yellow);border-radius:50% 50% 50% 0}
+  h2{font-size:clamp(32px,5vw,58px);font-weight:700;letter-spacing:-.03em;
+     line-height:.92;text-transform:uppercase}
+  .sec-head aside{color:var(--ink-2);font-size:15.5px;max-width:38ch}
+
+  /* ── games ── */
+  .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));
+         gap:0;border:3px solid var(--ink);border-right:0;border-bottom:0}
+  .game{border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);
+         display:flex;flex-direction:column;padding-bottom:22px;background:var(--paper)}
+  .frame{overflow:hidden;background:var(--ink);aspect-ratio:315/250;
+         border-bottom:3px solid var(--ink);margin-bottom:0}
+  .frame img{height:100%;object-fit:cover;image-rendering:pixelated;
+             transition:transform .6s cubic-bezier(.16,1,.3,1)}
+  .game:hover .frame img{transform:scale(1.05)}
+  .game .bar{height:11px}
+  .game:nth-child(3n+1) .bar{background:var(--red)}
+  .game:nth-child(3n+2) .bar{background:var(--yellow)}
+  .game:nth-child(3n+3) .bar{background:var(--blue)}
+  .game .body{padding:20px 22px 0;display:flex;flex-direction:column;flex:1}
+  .game h3{font-size:22px;font-weight:700;letter-spacing:-.018em;
+           text-transform:uppercase;line-height:1.02;margin-bottom:8px}
+  .game .cat{color:var(--ink-3);margin-bottom:12px}
+  .game p{color:var(--ink-2);font-size:15px;flex:1}
+  .game .go{margin-top:18px;display:inline-flex;align-items:center;gap:8px;
+            min-height:44px;font-family:var(--mono);font-size:10.5px;font-weight:700;
+            letter-spacing:.16em;text-transform:uppercase}
+  .game .go span{transition:transform .25s cubic-bezier(.22,.9,.3,1)}
+  .game:hover .go span{transform:translateX(5px)}
+
+  /* ── figures ── */
+  .figs{display:grid;grid-template-columns:1fr;border:3px solid var(--ink);
+        border-right:0;border-bottom:0}
+  @media(min-width:820px){.figs{grid-template-columns:1fr 1fr}}
+  .fig{padding:30px;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+  @media(min-width:768px){.fig{padding:38px}}
+  .fig svg{width:100%;height:auto;margin-bottom:26px}
+  .fig .cap{display:inline-block;background:var(--ink);color:var(--paper);
+            padding:5px 10px;margin-bottom:14px}
+  .fig h3{font-size:24px;font-weight:700;letter-spacing:-.02em;
+          text-transform:uppercase;margin-bottom:7px}
+  .fig .sub{color:var(--ink-3);margin-bottom:15px}
+  .fig p{color:var(--ink-2);font-size:15px}
+
+  /* ── tables ── */
+  table{width:100%;border-collapse:collapse}
+  th{text-align:left;font-family:var(--mono);font-size:10.5px;font-weight:700;
+     letter-spacing:.16em;text-transform:uppercase;color:var(--ink);
+     padding:0 16px 13px 0;border-bottom:3px solid var(--ink)}
+  td{padding:19px 16px 19px 0;border-bottom:1px solid var(--rule);
+     vertical-align:top;font-size:15px}
+  td:first-child{font-weight:700;letter-spacing:-.012em;width:28%;
+                 text-transform:uppercase;font-size:17px}
+  td.y{color:var(--ink-3);font-family:var(--mono);font-size:11px;font-weight:700;
+       font-variant-numeric:tabular-nums;width:13%;text-align:right;padding-right:0;
+       letter-spacing:.08em}
+  td.d{color:var(--ink-2)}
+  @media(max-width:620px){
+    thead{display:none}
+    td,td:first-child,td.y{display:block;width:100%;padding:0;border:0;text-align:left}
+    tr{display:block;padding:19px 0;border-bottom:1px solid var(--rule)}
+    td.y{margin-top:7px}
   }
 
-  *{box-sizing:border-box; margin:0; padding:0}
-  html{-webkit-text-size-adjust:100%}
-  body{
-    background:var(--bg); color:var(--label);
-    font-family:var(--ui); font-size:17px; line-height:1.47;
-    letter-spacing:-.01em;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
-  a{color:inherit; text-decoration:none}
-  ::selection{background:var(--accent); color:#fff}
-  :focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:6px}
+  /* ── footer ── */
+  footer{padding:76px 0 calc(76px + env(safe-area-inset-bottom))}
+  .foot{display:grid;grid-template-columns:1fr;gap:40px}
+  @media(min-width:900px){.foot{grid-template-columns:1.15fr .85fr;gap:56px}}
+  .foot h2{margin-bottom:22px}
+  .foot ul{list-style:none;border-top:3px solid var(--ink)}
+  .foot li{border-bottom:3px solid var(--ink)}
+  .foot li a{display:flex;align-items:center;justify-content:space-between;
+             min-height:62px;font-size:19px;font-family:var(--display);font-weight:700;
+             text-transform:uppercase;letter-spacing:-.012em;padding:0 2px;
+             transition:background .18s,color .18s,padding .25s cubic-bezier(.22,.9,.3,1)}
+  .foot li a:hover{background:var(--ink);color:var(--paper);padding:0 14px}
+  .foot li a:hover .mono{color:var(--paper)}
+  .foot li .mono{color:var(--ink-3);transition:color .18s}
 
-  .shell{max-width:980px; margin:0 auto; padding:0 var(--sp-6)}
-  @media (min-width:768px){ .shell{padding:0 var(--sp-8)} }
-
-  /* ---------- navigation: translucent material ---------- */
-  .nav{
-    position:fixed; top:0; left:0; right:0; z-index:50;
-    background:var(--mat);
-    -webkit-backdrop-filter:saturate(180%) blur(20px);
-    backdrop-filter:saturate(180%) blur(20px);
-    border-bottom:.5px solid transparent;
-    transition:border-color .3s ease, background .3s ease;
-    padding-top:env(safe-area-inset-top);
-  }
-  .nav.lifted{ border-bottom-color:var(--hairline) }
-  .nav-in{display:flex; align-items:center; justify-content:space-between; height:48px}
-  .mark{font-size:15px; font-weight:600; letter-spacing:-.02em}
-  .nav ul{display:flex; list-style:none; gap:var(--sp-1)}
-  .nav li a{
-    display:flex; align-items:center;
-    min-height:44px; padding:0 var(--sp-3);
-    font-size:14px; letter-spacing:.005em; color:var(--label-2);
-    border-radius:8px;
-    transition:color .2s ease, background .2s ease;
-  }
-  .nav li a:hover{color:var(--label); background:var(--bg-elev)}
-  @media (max-width:520px){ .nav li a{padding:0 var(--sp-2); font-size:13px} }
-
-  /* ---------- hero ---------- */
-  .hero{padding:calc(var(--sp-16) + 64px) 0 var(--sp-16)}
-  h1{
-    font-size:clamp(34px, 7.2vw, 64px);
-    line-height:1.06; font-weight:600; letter-spacing:-.03em;
-    max-width:17ch; margin-bottom:var(--sp-6);
-  }
-  .hero p{
-    font-size:clamp(17px,2.2vw,21px); line-height:1.5;
-    color:var(--label-2); max-width:46ch; letter-spacing:-.012em;
-  }
-  .hero p + p{margin-top:var(--sp-4)}
-
-  /* ---------- sections ---------- */
-  section{padding:var(--sp-16) 0}
-  .sec-head{margin-bottom:var(--sp-8)}
-  h2{font-size:clamp(24px,3.4vw,34px); font-weight:600; letter-spacing:-.022em}
-  .sec-head p{margin-top:var(--sp-2); color:var(--label-2); font-size:15px; letter-spacing:0}
-
-  /* ---------- draggable carousel ---------- */
-  .rail-head{display:flex; align-items:flex-end; justify-content:space-between; gap:var(--sp-4)}
-  .pager{display:flex; gap:var(--sp-2)}
-  .pager button{
-    width:44px; height:44px; border-radius:50%;
-    border:none; background:var(--bg-elev); color:var(--label);
-    font-size:17px; cursor:pointer;
-    display:grid; place-items:center;
-    transition:opacity .2s ease, transform .15s ease;
-  }
-  .pager button:active{transform:scale(.92)}
-  .pager button[disabled]{opacity:.32; cursor:default}
-  @media (max-width:640px){ .pager{display:none} }
-
-  .viewport{
-    margin-top:var(--sp-6);
-    overflow:hidden;
-    /* bleed to the screen edge so cards run off-canvas */
-    margin-left:calc(var(--sp-6) * -1); margin-right:calc(var(--sp-6) * -1);
-    padding-left:var(--sp-6); padding-right:var(--sp-6);
-    cursor:grab; touch-action:pan-y;
-  }
-  @media (min-width:768px){
-    .viewport{margin-left:calc(var(--sp-8)*-1); margin-right:calc(var(--sp-8)*-1);
-              padding-left:var(--sp-8); padding-right:var(--sp-8)}
-  }
-  .viewport.grabbing{cursor:grabbing}
-  .track{display:flex; gap:var(--sp-4); will-change:transform}
-
-  .card{
-    flex:0 0 auto; width:300px;
-    background:var(--bg-elev); border-radius:18px;
-    padding:var(--sp-6);
-    display:flex; flex-direction:column;
-    min-height:230px;
-    will-change:transform;
-    transition:transform .14s cubic-bezier(.22,.9,.3,1);
-  }
-  .card.pressed{transform:scale(.975)}
-  @media (max-width:420px){ .card{width:260px} }
-  .card h3{font-size:21px; font-weight:600; letter-spacing:-.02em; margin-bottom:var(--sp-2)}
-  .card .tag{
-    font-size:12px; letter-spacing:.012em; text-transform:uppercase;
-    color:var(--label-3); margin-bottom:var(--sp-3);
-  }
-  .card p{font-size:15px; color:var(--label-2); letter-spacing:-.005em; flex:1}
-  .card .play{
-    margin-top:var(--sp-4);
-    display:inline-flex; align-items:center; min-height:44px;
-    color:var(--accent); font-size:15px; font-weight:500;
-  }
-  .card .play span{
-    display:inline-block; margin-left:var(--sp-1);
-    transition:transform .2s cubic-bezier(.22,.9,.3,1);
-  }
-  .card:hover .play span{transform:translateX(3px)}
-
-  /* ---------- plain lists ---------- */
-  .rows{list-style:none}
-  .rows li{
-    display:flex; gap:var(--sp-4); align-items:baseline; flex-wrap:wrap;
-    padding:var(--sp-4) 0; border-top:.5px solid var(--hairline);
-  }
-  .rows li:last-child{border-bottom:.5px solid var(--hairline)}
-  .rows .k{font-weight:600; flex:0 0 190px; letter-spacing:-.015em}
-  .rows .v{flex:1 1 300px; color:var(--label-2); font-size:15px}
-  .rows .y{color:var(--label-3); font-size:13px; font-variant-numeric:tabular-nums}
-  @media (max-width:600px){ .rows .k{flex-basis:100%} }
-
-  .feature{padding:var(--sp-6) 0; border-top:.5px solid var(--hairline)}
-  .feature h3{font-size:19px; font-weight:600; letter-spacing:-.018em; margin-bottom:var(--sp-1)}
-  .feature .tag{font-size:12px; letter-spacing:.012em; text-transform:uppercase; color:var(--label-3); margin-bottom:var(--sp-3)}
-  .feature p{color:var(--label-2); font-size:15px; max-width:62ch}
-
-  /* ---------- footer ---------- */
-  footer{padding:var(--sp-16) 0 calc(var(--sp-16) + env(safe-area-inset-bottom))}
-  footer p{color:var(--label-2); max-width:42ch; font-size:17px}
-  .out{display:flex; flex-wrap:wrap; gap:var(--sp-2); margin-top:var(--sp-6)}
-  .out a{
-    display:inline-flex; align-items:center;
-    min-height:44px; padding:0 var(--sp-4);
-    background:var(--bg-elev); border-radius:22px;
-    font-size:15px; font-weight:500;
-    transition:transform .15s cubic-bezier(.22,.9,.3,1), background .2s ease;
-  }
-  .out a:hover{background:var(--accent); color:#fff}
-  .out a:active{transform:scale(.96)}
-
-  /* ---------- entrance ---------- */
-  .rise{opacity:0; transform:translateY(16px)}
-  .rise.in{opacity:1; transform:none; transition:opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1)}
-  @media (prefers-reduced-motion: reduce){
-    .rise{opacity:1; transform:none}
-    *{animation:none !important}
-  }
+  .rise{opacity:0;transform:translateY(16px)}
+  .rise.in{opacity:1;transform:none;
+           transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+  @media(prefers-reduced-motion:reduce){.rise{opacity:1;transform:none}*{transition:none!important}}
 </style>
 </head>
 <body>
 
-<nav class="nav" id="nav">
+<nav class="nav">
   <div class="shell nav-in">
-    <span class="mark">Gokul Prasath</span>
+    <span class="mark"><i></i>Gokul Prasath</span>
     <ul>
       <li><a href="#games">Games</a></li>
-      <li><a href="#work">Work</a></li>
+      <li><a href="#eng">Engineering</a></li>
+      <li><a href="#record">Record</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
 </nav>
 
 <header class="hero">
-  <div class="shell">
-    <h1 class="rise">Eight released games and the physics underneath them.</h1>
-    <p class="rise">I'm Gokul. I run Ralliye Studios, where everything below runs in a browser without installing anything.</p>
-    <p class="rise">Away from games I write simulation code: vehicle dynamics, computational fluid dynamics, terrain matching against planetary data.</p>
+  <div class="shell hero-grid">
+
+    <div class="rise">
+      <span class="mono">Ralliye Studios — Sharjah, UAE</span>
+      <h1>Games,<br><span class="r">Simulation</span>,<br>and the <span class="b">Physics</span><br>Underneath.</h1>
+      <p>Seven released games, all playable in a browser. Everything in them — code, design, art, audio — is mine.</p>
+      <p>Away from games I write simulation code: vehicle dynamics, computational fluid dynamics, terrain classification against planetary datasets.</p>
+    </div>
+
+    <div class="hero-art rise">
+      <svg viewBox="0 0 440 560" role="img" aria-label="Geometric composition of squares, circles and bars">
+        <rect x="0" y="0" width="168" height="214" fill="#e03127"/>
+        <rect x="300" y="0" width="140" height="128" fill="#2a5caa"/>
+        <circle cx="236" cy="232" r="122" fill="#f2c230"/>
+        <rect x="0" y="252" width="100" height="100" fill="#1a1a18"/>
+        <rect x="168" y="0" width="14" height="560" fill="#1a1a18"/>
+        <rect x="0" y="420" width="440" height="14" fill="#1a1a18"/>
+        <circle cx="352" cy="330" r="62" fill="none" stroke="#1a1a18" stroke-width="14"/>
+        <rect x="236" y="470" width="204" height="62" fill="#e03127"/>
+        <rect x="0" y="470" width="120" height="62" fill="#2a5caa"/>
+        <path d="M182 560 L440 160" stroke="#1a1a18" stroke-width="4" fill="none"/>
+        <text transform="rotate(-57 206 400)" x="206" y="400"
+              font-family="Jost,Futura,sans-serif" font-size="40" font-weight="700"
+              letter-spacing="2" fill="#1a1a18">RALLIYE</text>
+        <text x="24" y="508" font-family="JetBrains Mono,monospace" font-size="15"
+              font-weight="700" letter-spacing="2" fill="#f4f1e9">EST.</text>
+        <text x="256" y="510" font-family="JetBrains Mono,monospace" font-size="15"
+              font-weight="700" letter-spacing="2" fill="#f4f1e9">STUDIOS</text>
+      </svg>
+    </div>
+
   </div>
 </header>
 
+<div class="index">
+  <div><div class="n">7</div><div class="mono l">Games released</div></div>
+  <div><div class="n">60h</div><div class="mono l">Shortest build</div></div>
+  <div><div class="n">132k</div><div class="mono l">Terrain patches</div></div>
+  <div><div class="n">212</div><div class="mono l">Aircraft-min saved</div></div>
+</div>
+
 <section id="games">
   <div class="shell">
-    <div class="rail-head sec-head rise">
+    <div class="sec-head rise">
       <div>
-        <h2>Games</h2>
-        <p>Drag to browse. All playable in-browser.</p>
+        <div class="tag"><i class="i-red"></i><span class="mono">01 — Games</span></div>
+        <h2>Ralliye Studios</h2>
       </div>
-      <div class="pager">
-        <button id="prev" aria-label="Previous games">‹</button>
-        <button id="next" aria-label="Next games">›</button>
-      </div>
+      <aside>Built mostly against jam deadlines. Each one runs in the browser with nothing to install.</aside>
     </div>
-  </div>
 
-  <div class="shell">
-    <div class="viewport" id="viewport" tabindex="0" role="region" aria-label="Game projects, draggable">
-      <div class="track" id="track">
+    <div class="games rise">
 
-        <a class="card" href="https://ralliye-studioes.itch.io/into-the-deep-end">
+      <a class="game" href="https://ralliye-studioes.itch.io/into-the-deep-end">
+        <div class="frame"><img loading="lazy" decoding="async" alt="Into The Deep End cover art"
+          src="https://img.itch.zone/aW1nLzI4NTg4ODA5LnBuZw==/315x250%23c/ZZHgFO.png"></div>
+        <div class="bar"></div>
+        <div class="body">
           <h3>Into The Deep End</h3>
-          <div class="tag">Mini Jam 215 · ~60 hours · Solo</div>
-          <p>There is no light down here. You see by making sound, and so does everything else — the mechanic that reveals the room also tells the room where you are. Code, design, art and audio are mine.</p>
-          <div class="play">Play<span>→</span></div>
-        </a>
+          <div class="mono cat">Adventure · Mini Jam 215 · ~60h</div>
+          <p>There is no light down here. You see by making sound, and so does everything else — the signal that reveals the room also tells the room where you are.</p>
+          <div class="go">Play <span>→</span></div>
+        </div>
+      </a>
 
-        <a class="card" href="https://ralliye-studioes.itch.io/mutual">
-          <h3>MUTUAL</h3>
-          <div class="tag">Adventure</div>
+      <a class="game" href="https://ralliye-studioes.itch.io/mutual">
+        <div class="frame"><img loading="lazy" decoding="async" alt="MUTUAL cover art"
+          src="https://img.itch.zone/aW1nLzI4NDQ2Mjg0LnBuZw==/315x250%23c/vAEYFy.png"></div>
+        <div class="bar"></div>
+        <div class="body">
+          <h3>Mutual</h3>
+          <div class="mono cat">Adventure</div>
           <p>Reality only exists when two people look.</p>
-          <div class="play">Play<span>→</span></div>
-        </a>
+          <div class="go">Play <span>→</span></div>
+        </div>
+      </a>
 
-        <a class="card" href="https://ralliye-studioes.itch.io/last-shift">
-          <h3>LAST SHIFT</h3>
-          <div class="tag">Role-playing</div>
-          <p><!-- One sentence on the premise. Your itch page has none. --></p>
-          <div class="play">Play<span>→</span></div>
-        </a>
+      <a class="game" href="https://ralliye-studioes.itch.io/last-shift">
+        <div class="frame"><img loading="lazy" decoding="async" alt="LAST SHIFT cover art"
+          src="https://img.itch.zone/aW1nLzI4NzkwMDYwLnBuZw==/315x250%23c/OzYFoq.png"></div>
+        <div class="bar"></div>
+        <div class="body">
+          <h3>Last Shift</h3>
+          <div class="mono cat">Role-playing</div>
+          <p><!-- One line on the premise. Your itch page has none. --></p>
+          <div class="go">Play <span>→</span></div>
+        </div>
+      </a>
 
-        <a class="card" href="https://ralliye-studioes.itch.io/polarity-shift">
+      <a class="game" href="https://ralliye-studioes.itch.io/polarity-shift">
+        <div class="frame"><img loading="lazy" decoding="async" alt="Polarity Shift cover art"
+          src="https://img.itch.zone/aW1nLzE5MTg3OTM3LnBuZw==/315x250%23c/oux9sq.png"></div>
+        <div class="bar"></div>
+        <div class="body">
           <h3>Polarity Shift</h3>
-          <div class="tag">Physics · 47 hours</div>
-          <p>A physics-driven puzzle game built in a 47-hour window.</p>
-          <div class="play">Play<span>→</span></div>
-        </a>
+          <div class="mono cat">Physics puzzle · 47h</div>
+          <p>Magnetic attraction and repulsion as the only verb. Built in a 47-hour window.</p>
+          <div class="go">Play <span>→</span></div>
+        </div>
+      </a>
 
-        <a class="card" href="https://ralliye-studioes.itch.io/schrodingers-getaway-demo">
+      <a class="game" href="https://ralliye-studioes.itch.io/schrodingers-getaway-demo">
+        <div class="frame"><img loading="lazy" decoding="async" alt="Schrodinger's Getaway cover art"
+          src="https://img.itch.zone/aW1nLzIyNjE3MzAzLnBuZw==/315x250%23c/90MlR0.png"></div>
+        <div class="bar"></div>
+        <div class="body">
           <h3>Schrödinger's Getaway</h3>
-          <div class="tag">Adventure · Demo</div>
-          <p><!-- One sentence on the premise. --></p>
-          <div class="play">Open demo<span>→</span></div>
-        </a>
+          <div class="mono cat">Adventure · Demo</div>
+          <p><!-- One line on the premise. --></p>
+          <div class="go">Open demo <span>→</span></div>
+        </div>
+      </a>
 
-        <a class="card" href="https://ralliye-studioes.itch.io/save-your-forest">
-          <h3>Save Your Forest</h3>
-          <div class="tag">Action · C++</div>
-          <p>Written in C++ rather than an engine.</p>
-          <div class="play">View<span>→</span></div>
-        </a>
-
-        <a class="card" href="https://ralliye-studioes.itch.io/icy-meltdown">
+      <a class="game" href="https://ralliye-studioes.itch.io/icy-meltdown">
+        <div class="frame"><img loading="lazy" decoding="async" alt="Snowy Meltdown cover art"
+          src="https://img.itch.zone/aW1nLzE3MTE3OTc1LnBuZw==/315x250%23c/vUaTS3.png"></div>
+        <div class="bar"></div>
+        <div class="body">
           <h3>Snowy Meltdown</h3>
-          <div class="tag">Action</div>
-          <p><!-- One sentence on the premise. --></p>
-          <div class="play">Play<span>→</span></div>
-        </a>
+          <div class="mono cat">Action</div>
+          <p><!-- One line on the premise. --></p>
+          <div class="go">Play <span>→</span></div>
+        </div>
+      </a>
 
-      </div>
+      <a class="game" href="https://ralliye-studioes.itch.io/save-your-forest">
+        <div class="frame"><img loading="lazy" decoding="async" alt="Save Your Forest cover art"
+          src="https://img.itch.zone/aW1nLzE0MzI2MzM1LnBuZw==/315x250%23c/mbW%2Fux.png"></div>
+        <div class="bar"></div>
+        <div class="body">
+          <h3>Save Your Forest</h3>
+          <div class="mono cat">Action · C++</div>
+          <p>Written in C++ rather than an engine.</p>
+          <div class="go">View <span>→</span></div>
+        </div>
+      </a>
+
     </div>
   </div>
 </section>
 
-<section id="work">
+<section id="eng">
   <div class="shell">
     <div class="sec-head rise">
-      <h2>Engineering and research</h2>
-      <p>Independent projects. Repository links go live as each one is published.</p>
+      <div>
+        <div class="tag"><i class="i-blue"></i><span class="mono">02 — Engineering</span></div>
+        <h2>Simulation<br>&amp; Research</h2>
+      </div>
+      <aside>Independent projects. Figures are schematics of the systems, not output plots. Repository links go live as each one is published.</aside>
     </div>
 
-    <div class="feature rise">
-      <h3>ADAB Eifel 24 Hours</h3>
-      <div class="tag">Vehicle dynamics · Unity · C#</div>
-      <p>An endurance racing sim running on vehicle physics I wrote myself instead of Unity's built-in wheel system. Tyres, suspension, steering, drivetrain, braking and aerodynamics sit on Rigidbody and PhysX. Around the simulation there's a fictional championship with team development and sponsor negotiation.</p>
+    <div class="figs rise">
+
+      <article class="fig">
+        <svg viewBox="0 0 400 190" role="img" aria-label="Airflow streamlines over a wing section">
+          <g fill="none" stroke="#1a1a18" stroke-width="2.5">
+            <path d="M14 54 C110 48 150 40 196 42 C250 44 310 50 386 44"/>
+            <path d="M14 72 C110 64 152 48 196 51 C252 55 312 64 386 60"/>
+            <path d="M14 90 C108 82 150 56 196 60 C254 66 314 78 386 76"/>
+            <path d="M14 138 C110 144 150 150 196 147 C250 144 310 140 386 144"/>
+            <path d="M14 156 C110 161 152 164 196 162 C252 160 312 158 386 160"/>
+          </g>
+          <path d="M60 114 C120 92 230 88 322 106 C250 126 140 128 60 114 Z" fill="#2a5caa"/>
+          <g stroke="#e03127" stroke-width="3.5" fill="none">
+            <path d="M322 106 C344 112 354 118 362 126"/>
+            <path d="M330 120 q9 11 -3 18 q-12 7 -16 -5"/>
+            <path d="M356 130 q8 10 -3 15 q-10 6 -13 -5"/>
+          </g>
+          <circle cx="36" cy="72" r="9" fill="#f2c230"/>
+          <g font-family="JetBrains Mono,monospace" font-size="9" font-weight="700" fill="#8a897f" letter-spacing="1.4">
+            <text x="52" y="30">FREESTREAM</text><text x="296" y="174">WAKE</text>
+          </g>
+        </svg>
+        <span class="mono cap">Fig. 01</span>
+        <h3>Downforce Lab</h3>
+        <div class="mono sub">CFD · Large-eddy simulation</div>
+        <p>Computational aerodynamics on vehicle geometry: how surface shape sets the airflow structures that generate downforce, resolved with large-eddy simulation.</p>
+      </article>
+
+      <article class="fig">
+        <svg viewBox="0 0 400 190" role="img" aria-label="Tyre slip angle versus lateral force curve">
+          <path d="M40 150 C70 86 100 46 128 42 C190 34 250 72 380 96 L380 150 Z" fill="#f2c230"/>
+          <g stroke="#1a1a18" stroke-width="1" opacity=".35">
+            <line x1="40" y1="34" x2="380" y2="34"/><line x1="40" y1="72" x2="380" y2="72"/>
+            <line x1="40" y1="110" x2="380" y2="110"/>
+            <line x1="128" y1="24" x2="128" y2="150"/><line x1="216" y1="24" x2="216" y2="150"/>
+            <line x1="304" y1="24" x2="304" y2="150"/>
+          </g>
+          <path d="M40 150 C70 86 100 46 128 42 C190 34 250 72 380 96"
+                fill="none" stroke="#1a1a18" stroke-width="4"/>
+          <line x1="40" y1="150" x2="380" y2="150" stroke="#1a1a18" stroke-width="4"/>
+          <line x1="40" y1="24" x2="40" y2="150" stroke="#1a1a18" stroke-width="4"/>
+          <circle cx="128" cy="42" r="10" fill="#e03127"/>
+          <g font-family="JetBrains Mono,monospace" font-size="9" font-weight="700" fill="#8a897f" letter-spacing="1.4">
+            <text x="146" y="36" fill="#e03127">PEAK GRIP</text>
+            <text x="40" y="172">SLIP ANGLE</text>
+            <text x="10" y="28" transform="rotate(-90 10 28)">FORCE</text>
+          </g>
+        </svg>
+        <span class="mono cap">Fig. 02</span>
+        <h3>ADAB Eifel 24 Hours</h3>
+        <div class="mono sub">Unity · C# · Vehicle dynamics</div>
+        <p>An endurance racing sim running on vehicle physics I wrote rather than Unity's built-in wheel system. Tyres, suspension, steering, drivetrain, braking and aero sit on Rigidbody and PhysX, wrapped in a fictional championship with team and sponsor progression.</p>
+      </article>
+
+      <article class="fig">
+        <svg viewBox="0 0 400 190" role="img" aria-label="Airport taxiway network with an allocated route">
+          <rect x="30" y="30" width="340" height="22" fill="#2a5caa"/>
+          <g stroke="#f4f1e9" stroke-width="2" stroke-dasharray="10 10"><line x1="42" y1="41" x2="358" y2="41"/></g>
+          <g stroke="#1a1a18" stroke-width="2.5" fill="none">
+            <path d="M80 52 L80 96 L170 96 L170 140"/><path d="M170 96 L268 96"/>
+            <path d="M268 52 L268 140"/><path d="M80 96 L80 140"/>
+            <path d="M268 96 L352 96 L352 140"/>
+          </g>
+          <path d="M320 52 L320 96 L268 96 L268 140" fill="none" stroke="#e03127" stroke-width="6"/>
+          <g fill="#f2c230" stroke="#1a1a18" stroke-width="2.5">
+            <circle cx="80" cy="96" r="8"/><circle cx="170" cy="96" r="8"/><circle cx="352" cy="96" r="8"/>
+          </g>
+          <circle cx="268" cy="96" r="9" fill="#e03127"/>
+          <g fill="#1a1a18">
+            <rect x="58" y="140" width="44" height="16"/><rect x="148" y="140" width="44" height="16"/>
+            <rect x="246" y="140" width="44" height="16"/><rect x="330" y="140" width="44" height="16"/>
+          </g>
+          <g font-family="JetBrains Mono,monospace" font-size="9" font-weight="700" fill="#8a897f" letter-spacing="1.4">
+            <text x="30" y="20">RUNWAY</text><text x="30" y="178">STANDS</text>
+            <text x="284" y="86" fill="#e03127">ALLOCATED</text>
+          </g>
+        </svg>
+        <span class="mono cap">Fig. 03</span>
+        <h3>ATLAS</h3>
+        <div class="mono sub">Python · Optimisation · TDRA UAE Hackathon, Nov 2026</div>
+        <p>Advanced Traffic Logistics and Allocation System: coordinates aircraft ground movement to cut wasted taxiway time. Took the project through qualifying into the final; the demonstration scenario removed 212 aircraft-minutes of taxiway use.</p>
+      </article>
+
+      <article class="fig">
+        <svg viewBox="0 0 400 190" role="img" aria-label="Terrain patch grid with analogue matches highlighted">
+          <g>
+            <rect x="30" y="22" width="28" height="28" fill="#1a1a18" opacity=".15"/>
+            <rect x="62" y="22" width="28" height="28" fill="#2a5caa" opacity=".5"/>
+            <rect x="94" y="22" width="28" height="28" fill="#1a1a18" opacity=".6"/>
+            <rect x="126" y="22" width="28" height="28" fill="#f2c230"/>
+            <rect x="158" y="22" width="28" height="28" fill="#1a1a18" opacity=".25"/>
+            <rect x="190" y="22" width="28" height="28" fill="#2a5caa" opacity=".8"/>
+            <rect x="222" y="22" width="28" height="28" fill="#1a1a18" opacity=".45"/>
+            <rect x="254" y="22" width="28" height="28" fill="#1a1a18" opacity=".15"/>
+            <rect x="286" y="22" width="28" height="28" fill="#f2c230" opacity=".6"/>
+            <rect x="318" y="22" width="28" height="28" fill="#2a5caa" opacity=".35"/>
+            <rect x="350" y="22" width="28" height="28" fill="#1a1a18" opacity=".7"/>
+            <rect x="30" y="54" width="28" height="28" fill="#2a5caa" opacity=".65"/>
+            <rect x="62" y="54" width="28" height="28" fill="#1a1a18" opacity=".3"/>
+            <rect x="94" y="54" width="28" height="28" fill="#e03127"/>
+            <rect x="126" y="54" width="28" height="28" fill="#1a1a18" opacity=".5"/>
+            <rect x="158" y="54" width="28" height="28" fill="#f2c230" opacity=".75"/>
+            <rect x="190" y="54" width="28" height="28" fill="#1a1a18" opacity=".2"/>
+            <rect x="222" y="54" width="28" height="28" fill="#2a5caa" opacity=".45"/>
+            <rect x="254" y="54" width="28" height="28" fill="#1a1a18" opacity=".65"/>
+            <rect x="286" y="54" width="28" height="28" fill="#1a1a18" opacity=".2"/>
+            <rect x="318" y="54" width="28" height="28" fill="#f2c230" opacity=".45"/>
+            <rect x="350" y="54" width="28" height="28" fill="#2a5caa" opacity=".6"/>
+            <rect x="30" y="86" width="28" height="28" fill="#1a1a18" opacity=".4"/>
+            <rect x="62" y="86" width="28" height="28" fill="#f2c230" opacity=".55"/>
+            <rect x="94" y="86" width="28" height="28" fill="#1a1a18" opacity=".2"/>
+            <rect x="126" y="86" width="28" height="28" fill="#2a5caa" opacity=".7"/>
+            <rect x="158" y="86" width="28" height="28" fill="#1a1a18" opacity=".45"/>
+            <rect x="190" y="86" width="28" height="28" fill="#1a1a18" opacity=".6"/>
+            <rect x="222" y="86" width="28" height="28" fill="#f2c230" opacity=".3"/>
+            <rect x="254" y="86" width="28" height="28" fill="#2a5caa" opacity=".5"/>
+            <rect x="286" y="86" width="28" height="28" fill="#e03127"/>
+            <rect x="318" y="86" width="28" height="28" fill="#1a1a18" opacity=".3"/>
+            <rect x="350" y="86" width="28" height="28" fill="#1a1a18" opacity=".55"/>
+            <rect x="30" y="118" width="28" height="28" fill="#2a5caa" opacity=".4"/>
+            <rect x="62" y="118" width="28" height="28" fill="#1a1a18" opacity=".55"/>
+            <rect x="94" y="118" width="28" height="28" fill="#f2c230" opacity=".65"/>
+            <rect x="126" y="118" width="28" height="28" fill="#1a1a18" opacity=".25"/>
+            <rect x="158" y="118" width="28" height="28" fill="#2a5caa" opacity=".6"/>
+            <rect x="190" y="118" width="28" height="28" fill="#1a1a18" opacity=".4"/>
+            <rect x="222" y="118" width="28" height="28" fill="#1a1a18" opacity=".7"/>
+            <rect x="254" y="118" width="28" height="28" fill="#f2c230" opacity=".35"/>
+            <rect x="286" y="118" width="28" height="28" fill="#1a1a18" opacity=".2"/>
+            <rect x="318" y="118" width="28" height="28" fill="#2a5caa" opacity=".55"/>
+            <rect x="350" y="118" width="28" height="28" fill="#1a1a18" opacity=".35"/>
+          </g>
+          <g font-family="JetBrains Mono,monospace" font-size="9" font-weight="700" fill="#8a897f" letter-spacing="1.4">
+            <text x="30" y="14">TERRAIN PATCHES</text>
+            <text x="30" y="166" fill="#e03127">■ ANALOGUE MATCH</text>
+          </g>
+        </svg>
+        <span class="mono cap">Fig. 04</span>
+        <h3>THEIA</h3>
+        <div class="mono sub">Machine learning · Geospatial · Planetary science</div>
+        <p>Terrestrial Habitat Evaluation and Interplanetary Analogue. Compares roughly 132,000 terrain patches across Earth, lunar and Martian data to locate places on Earth that resemble terrain somewhere else.</p>
+      </article>
+
     </div>
 
-    <div class="feature rise">
-      <h3>ATLAS</h3>
-      <div class="tag">Optimisation · Airport logistics · Python</div>
-      <p>Advanced Traffic Logistics and Allocation System: coordinates aircraft ground movement to cut wasted taxiway time. Built for a UAE hackathon and taken through qualifying into the final. The demonstration scenario removed 212 aircraft-minutes of taxiway use.</p>
-    </div>
-
-    <div class="feature rise">
-      <h3>THEIA</h3>
-      <div class="tag">Machine learning · Geospatial · Planetary science</div>
-      <p>Terrestrial Habitat Evaluation and Interplanetary Analogue. Compares roughly 132,000 terrain patches across Earth, lunar and Martian data to find places on Earth that resemble terrain somewhere else.</p>
-    </div>
-
-    <ul class="rows rise" style="margin-top:var(--sp-8)">
-      <li><span class="k">Downforce Lab</span><span class="v">CFD and large-eddy simulation of airflow over vehicle bodies.</span></li>
-      <li><span class="k">GEOFF</span><span class="v">Winter emergency forecasting for Manali: snowfall prediction and scenario analysis, written for residents rather than meteorologists.</span></li>
-      <li><span class="k">IonFlow</span><span class="v">Electrodialysis for lowering dissolved solids in water. Ion-selective membranes under applied potential, measuring TDS over time.</span></li>
-      <li><span class="k">BOB</span><span class="v">Erdős problems approached computationally, in C++ and Python.</span></li>
-      <li><span class="k">Storm Mahanadi</span><span class="v">Storm surge modelling from environmental data.</span></li>
-      <li><span class="k">OPENCLUE</span><span class="v">Desktop client for conversational AI, in Python.</span></li>
-      <li><span class="k">GreenPulse</span><span class="v">Sustainability tracker with activity logging, streaks and leaderboards.</span></li>
-    </ul>
+    <table class="rise" style="margin-top:54px">
+      <thead><tr><th>Project</th><th>Description</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>GEOFF</td><td class="d">Winter emergency forecasting for Manali. Snowfall prediction and scenario analysis, written for residents rather than meteorologists.</td><td class="y">Python</td></tr>
+        <tr><td>IonFlow</td><td class="d">Electrodialysis for lowering dissolved solids in water. Ion-selective membranes under applied potential, measuring TDS over time.</td><td class="y">Lab</td></tr>
+        <tr><td>BOB</td><td class="d">Erdős problems approached computationally — testing conjectures by brute search and structure.</td><td class="y">C++</td></tr>
+        <tr><td>Storm Mahanadi</td><td class="d">Storm surge modelling from environmental data.</td><td class="y">Python</td></tr>
+        <tr><td>OPENCLUE</td><td class="d">Desktop client for conversational AI, built as a standalone application.</td><td class="y">Python</td></tr>
+        <tr><td>GreenPulse</td><td class="d">Sustainability tracker using activity logging, streaks and leaderboards.</td><td class="y">Web</td></tr>
+      </tbody>
+    </table>
   </div>
 </section>
 
-<section>
+<section id="record">
   <div class="shell">
-    <div class="sec-head rise"><h2>Competition</h2></div>
-    <ul class="rows rise">
-      <li><span class="k">MSS Youth Festival</span><span class="v">Second place, inter-school quiz</span><span class="y">2026</span></li>
-      <li><span class="k">UAE Space Olympiad</span><span class="v">National top ten</span><span class="y">2024</span></li>
-      <li><span class="k">Ei ASSET Talent Search</span><span class="v">Bronze Scholar</span><span class="y">2023</span></li>
-      <li><span class="k">Sastra Prathiba</span><span class="v">One of sixteen selected across the UAE</span><span class="y">2023</span></li>
-    </ul>
+    <div class="sec-head rise">
+      <div>
+        <div class="tag"><i class="i-yellow"></i><span class="mono">03 — Record</span></div>
+        <h2>Competition</h2>
+      </div>
+      <aside>Selected, most recent first.</aside>
+    </div>
+    <table class="rise">
+      <thead><tr><th>Competition</th><th>Result</th><th>Year</th></tr></thead>
+      <tbody>
+        <tr><td>TDRA UAE Hackathon</td><td class="d">Finalist — ATLAS</td><td class="y">2026</td></tr>
+        <tr><td>MSS Youth Festival</td><td class="d">Second place, inter-school quiz</td><td class="y">2026</td></tr>
+        <tr><td>UAE Space Olympiad</td><td class="d">National top ten</td><td class="y">2024</td></tr>
+        <tr><td>Ei ASSET Talent Search</td><td class="d">Bronze Scholar</td><td class="y">2023</td></tr>
+        <tr><td>Sastra Prathiba</td><td class="d">One of sixteen selected across the UAE</td><td class="y">2023</td></tr>
+      </tbody>
+    </table>
   </div>
 </section>
 
 <footer id="contact">
-  <div class="shell">
-    <p class="rise">Happy to talk about games, simulation, or anything with physics in it.</p>
-    <div class="out rise">
-      <a href="https://ralliye-studioes.itch.io/">itch.io</a>
-      <a href="https://github.com/Walkingxcontradiction">GitHub</a>
-      <a href="mailto:YOUR@EMAIL">Email</a>
+  <div class="shell foot">
+    <div class="rise">
+      <div class="tag" style="display:flex;align-items:center;gap:13px;margin-bottom:16px">
+        <i style="width:28px;height:28px;background:#e03127;display:block"></i>
+        <span class="mono">04 — Contact</span>
+      </div>
+      <h2>Get in<br>Touch</h2>
+      <p style="color:var(--ink-2);max-width:38ch">Happy to talk about games, simulation, or anything with physics in it.</p>
     </div>
+    <ul class="rise">
+      <li><a href="https://ralliye-studioes.itch.io/">itch.io <span class="mono">Games</span></a></li>
+      <li><a href="https://github.com/Walkingxcontradiction">GitHub <span class="mono">Code</span></a></li>
+      <li><a href="mailto:YOUR@EMAIL">Email <span class="mono">Contact</span></a></li>
+    </ul>
   </div>
 </footer>
 
 <script>
 (function(){
   "use strict";
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ---------- spring solver: interruptible, velocity-preserving ---------- */
-  function Spring(stiffness, damping, mass){
-    let value = 0, velocity = 0, target = 0, raf = null, last = 0, onUpdate = null;
-
-    function frame(now){
-      const dt = Math.min((now - last) / 1000, 1/30);
-      last = now;
-      const accel = (-stiffness * (value - target) - damping * velocity) / mass;
-      velocity += accel * dt;
-      value    += velocity * dt;
-
-      if (Math.abs(velocity) < 0.05 && Math.abs(value - target) < 0.05){
-        value = target; velocity = 0; raf = null;
-        if (onUpdate) onUpdate(value);
-        return;
-      }
-      if (onUpdate) onUpdate(value);
-      raf = requestAnimationFrame(frame);
-    }
-
-    return {
-      get value(){ return value; },
-      set value(v){ value = v; },
-      get velocity(){ return velocity; },
-      set velocity(v){ velocity = v; },
-      get target(){ return target; },
-      /* leaves velocity intact so a grab mid-flight keeps its momentum */
-      halt(){ if (raf){ cancelAnimationFrame(raf); raf = null; } },
-      to(t){
-        target = t;
-        if (reduced){ value = t; velocity = 0; if (onUpdate) onUpdate(value); return; }
-        if (!raf){ last = performance.now(); raf = requestAnimationFrame(frame); }
-      },
-      onUpdate(fn){ onUpdate = fn; }
-    };
-  }
-
-  /* Apple's rubber-band resistance curve */
-  function rubber(overflow, dimension){
-    const c = 0.55;
-    const abs = Math.abs(overflow);
-    return Math.sign(overflow) * (1 - 1 / ((abs * c / dimension) + 1)) * dimension;
-  }
-
-  /* ---------- carousel ---------- */
-  const viewport = document.getElementById('viewport');
-  const track    = document.getElementById('track');
-  const prevBtn  = document.getElementById('prev');
-  const nextBtn  = document.getElementById('next');
-  if (!viewport || !track) return;
-
-  const spring = Spring(210, 28, 1);
-  let stride = 0, minOffset = 0, index = 0, maxIndex = 0;
-
-  function measure(){
-    const cards = track.children;
-    if (!cards.length) return;
-    const w = cards[0].getBoundingClientRect().width;
-    const gap = parseFloat(getComputedStyle(track).gap) || 16;
-    stride = w + gap;
-    minOffset = Math.min(0, viewport.clientWidth - track.scrollWidth);
-    maxIndex = Math.max(0, Math.ceil(-minOffset / stride));
-    index = Math.min(index, maxIndex);
-  }
-
-  function paint(x){
-    track.style.transform = 'translate3d(' + x + 'px,0,0)';
-  }
-  spring.onUpdate(function(x){ paint(x); syncButtons(); });
-
-  function syncButtons(){
-    if (!prevBtn) return;
-    prevBtn.disabled = index <= 0;
-    nextBtn.disabled = index >= maxIndex;
-  }
-
-  function goTo(i){
-    index = Math.max(0, Math.min(maxIndex, i));
-    spring.to(Math.max(minOffset, Math.min(0, -index * stride)));
-    syncButtons();
-  }
-
-  /* --- 1:1 direct manipulation --- */
-  let dragging = false, pointerId = null;
-  let startX = 0, startOffset = 0, moved = 0;
-  let samples = [];
-
-  viewport.addEventListener('pointerdown', function(e){
-    if (e.button !== undefined && e.button !== 0) return;
-    spring.halt();                    // grab mid-flight, keep position
-    dragging = true; pointerId = e.pointerId; moved = 0;
-    startX = e.clientX;
-    startOffset = spring.value;
-    samples = [{ x: e.clientX, t: performance.now() }];
-    viewport.setPointerCapture(pointerId);
-    viewport.classList.add('grabbing');
-  });
-
-  viewport.addEventListener('pointermove', function(e){
-    if (!dragging || e.pointerId !== pointerId) return;
-    const dx = e.clientX - startX;
-    moved = Math.abs(dx);
-
-    let next = startOffset + dx;
-    if (next > 0)              next = rubber(next, viewport.clientWidth);
-    else if (next < minOffset) next = minOffset + rubber(next - minOffset, viewport.clientWidth);
-
-    spring.value = next;
-    paint(next);
-
-    samples.push({ x: e.clientX, t: performance.now() });
-    if (samples.length > 6) samples.shift();
-
-    if (moved > 8){
-      const pressed = track.querySelector('.pressed');
-      if (pressed) pressed.classList.remove('pressed');
-    }
-  });
-
-  function release(e){
-    if (!dragging || (e && e.pointerId !== pointerId)) return;
-    dragging = false;
-    viewport.classList.remove('grabbing');
-    try { viewport.releasePointerCapture(pointerId); } catch(_){}
-
-    /* velocity in px/sec from the last few samples */
-    let v = 0;
-    if (samples.length >= 2){
-      const a = samples[0], b = samples[samples.length - 1];
-      const dt = (b.t - a.t) / 1000;
-      if (dt > 0) v = (b.x - a.x) / dt;
-    }
-
-    /* project the resting point from release velocity, then snap */
-    const projected = spring.value + v * 0.14;
-    spring.velocity = v;
-    goTo(Math.round(-projected / stride));
-  }
-  viewport.addEventListener('pointerup', release);
-  viewport.addEventListener('pointercancel', release);
-
-  /* a drag shouldn't fire the card's link */
-  track.addEventListener('click', function(e){
-    if (moved > 8){ e.preventDefault(); moved = 0; }
-  });
-  track.addEventListener('pointerdown', function(e){
-    const card = e.target.closest('.card');
-    if (card) card.classList.add('pressed');
-  });
-  ['pointerup','pointercancel','pointerleave'].forEach(function(ev){
-    track.addEventListener(ev, function(){
-      const pressed = track.querySelector('.pressed');
-      if (pressed) pressed.classList.remove('pressed');
-    });
-  });
-
-  if (prevBtn){
-    prevBtn.addEventListener('click', function(){ goTo(index - 1); });
-    nextBtn.addEventListener('click', function(){ goTo(index + 1); });
-  }
-  viewport.addEventListener('keydown', function(e){
-    if (e.key === 'ArrowRight'){ e.preventDefault(); goTo(index + 1); }
-    if (e.key === 'ArrowLeft'){  e.preventDefault(); goTo(index - 1); }
-  });
-
-  window.addEventListener('resize', function(){
-    measure();
-    spring.value = Math.max(minOffset, Math.min(0, -index * stride));
-    paint(spring.value);
-    syncButtons();
-  });
-  measure(); syncButtons();
-
-  /* ---------- nav hairline on scroll ---------- */
-  const nav = document.getElementById('nav');
-  function onScroll(){ nav.classList.toggle('lifted', window.scrollY > 8); }
-  window.addEventListener('scroll', onScroll, { passive:true });
-  onScroll();
-
-  /* ---------- entrance ---------- */
-  const risers = document.querySelectorAll('.rise');
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var risers = document.querySelectorAll('.rise');
   if (reduced || !('IntersectionObserver' in window)){
     risers.forEach(function(el){ el.classList.add('in'); });
   } else {
-    const io = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry, i){
-        if (entry.isIntersecting){
-          setTimeout(function(){ entry.target.classList.add('in'); }, i * 60);
-          io.unobserve(entry.target);
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e,i){
+        if (e.isIntersecting){
+          setTimeout(function(){ e.target.classList.add('in'); }, i*70);
+          io.unobserve(e.target);
         }
       });
-    }, { rootMargin: '0px 0px -8% 0px' });
+    },{rootMargin:'0px 0px -8% 0px'});
     risers.forEach(function(el){ io.observe(el); });
   }
 })();
